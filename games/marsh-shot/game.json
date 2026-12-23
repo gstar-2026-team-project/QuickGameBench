@@ -1,0 +1,35 @@
+{
+  "title": "Marsh Shot",
+  "brief": "Click to shoot down the birds.",
+  "description_not_for_agent_use": "Shoot the birds in five waves before the forty-second clock runs out.",
+  "controls_not_for_agent_use": "Click or tap a bird to shoot it.",
+  "score_not_for_agent_use": "Clearing the five waves awards 5, 10, 20, 25 and 40 points respectively, for 100 points in total.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "wave_1",
+      "description": "Clear wave 1."
+    },
+    {
+      "id": "wave_2",
+      "description": "Clear wave 2."
+    },
+    {
+      "id": "wave_3",
+      "description": "Clear wave 3."
+    },
+    {
+      "id": "wave_4",
+      "description": "Clear wave 4."
+    },
+    {
+      "id": "wave_5",
+      "description": "Clear wave 5."
+    }
+  ]
+}

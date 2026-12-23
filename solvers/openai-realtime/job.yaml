@@ -1,0 +1,6 @@
+# This solver's Harbor job, gpt-realtime-2.1-mini: harbor run -c solvers/openai-realtime/job.yaml
+agents:
+- {import_path: "solvers.openai-realtime.agent:Agent", model_name: gpt-realtime-2.1-mini}
+datasets:
+- path: tasks
+n_concurrent_trials: 2  # the games run in real time, so a laptop runs few at once

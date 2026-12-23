@@ -1,0 +1,47 @@
+{
+  "title": "Butter Pan",
+  "brief": "Coat the whole pan with butter.\n[◀] [▶] [▲] [▼] or the mouse tilts the pan.",
+  "description_not_for_agent_use": "Butter Pan: tilt a round frying pan so a melting pat of butter slides round it and coats the whole floor within 40 seconds.",
+  "controls_not_for_agent_use": "The arrow keys, or the left mouse button, tilt the pan, which follows with a lag: a click tilts it towards the point clicked, like an arrow, and a drag tilts it the way of the drag, and the butter slides downhill, along the wall when it meets it, coating the floor along its path.",
+  "score_not_for_agent_use": "The share of the pan's floor buttered, in whole percent, rounded down, with the whole pan, 100, the goal.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": false,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "butter_moved",
+      "description": "The butter slid from where it started."
+    },
+    {
+      "id": "wall_reached",
+      "description": "The butter reached the pan's wall."
+    },
+    {
+      "id": "quarter_buttered",
+      "description": "A quarter of the pan's floor was buttered."
+    },
+    {
+      "id": "half_buttered",
+      "description": "Half of the pan's floor was buttered."
+    },
+    {
+      "id": "three_quarters_buttered",
+      "description": "Three quarters of the pan's floor were buttered."
+    },
+    {
+      "id": "ninety_percent_buttered",
+      "description": "90% of the pan's floor was buttered."
+    },
+    {
+      "id": "ninety_nine_percent_buttered",
+      "description": "99% of the pan's floor was buttered."
+    },
+    {
+      "id": "pan_buttered",
+      "description": "The whole of the pan's floor was buttered: the goal."
+    }
+  ]
+}

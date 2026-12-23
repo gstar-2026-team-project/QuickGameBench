@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preload" href="../player.js?gameRev=remap-2" as="script">
+<title>Star Corridor</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #12141c; }
+  body { display: grid; place-items: center; }
+  canvas { width: min(100vw, 100vh); height: min(100vw, 100vh); max-width: 768px; max-height: 768px; touch-action: none; }
+</style>
+</head>
+<body>
+
+<canvas id="screen" width="768" height="768"></canvas>
+<script src='shared-art/vendor/fast-png.js?v=remap-2'></script>
+<script src='shared-art/storybook.js?v=remap-2'></script>
+<script src='assets/images.js?v=remap-2'></script>
+<script src='assets/hud.js?v=remap-2'></script>
+<script src="art.js?v=remap-2"></script>
+<script src="../result.js?v=remap-2"></script>
+<script src="performance.js?v=remap-2"></script>
+<script src="game.js?v=remap-2"></script>
+</body>
+</html>

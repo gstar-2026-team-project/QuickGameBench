@@ -1,0 +1,402 @@
+[
+ {
+  "frame": 7,
+  "text": "<action>press ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 15,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 30,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 46,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 62,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 79,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 94,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 110,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 127,
+  "text": "<action>release ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 133,
+  "text": "<action>press ArrowRight</action><count>1</count>"
+ },
+ {
+  "frame": 141,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 156,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 172,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 188,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 204,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 220,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 235,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 251,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 266,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 281,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 297,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 312,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 327,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 342,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 358,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 373,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 390,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 405,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 420,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 436,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 451,
+  "text": "<action>release ArrowRight</action><count>1</count>"
+ },
+ {
+  "frame": 458,
+  "text": "<action>press ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 464,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 480,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 495,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 510,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 526,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 541,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 557,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 573,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 588,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 603,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 618,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 633,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 648,
+  "text": "<action>release ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 655,
+  "text": "<action>press ArrowLeft</action><count>1</count>"
+ },
+ {
+  "frame": 661,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 677,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 693,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 709,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 725,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 741,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 756,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 771,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 786,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 802,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 818,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 833,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 848,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 864,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 879,
+  "text": "<action>release ArrowLeft</action><count>1</count>"
+ },
+ {
+  "frame": 886,
+  "text": "<action>press ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 892,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 908,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 923,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 939,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 954,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 970,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 985,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1000,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1016,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1031,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1046,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1062,
+  "text": "<action>release ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 1069,
+  "text": "<action>press ArrowRight</action><count>1</count>"
+ },
+ {
+  "frame": 1075,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1090,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1106,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1121,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1137,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1153,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1168,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1184,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1200,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1215,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1231,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1247,
+  "text": "<action>release ArrowRight</action><count>1</count>"
+ },
+ {
+  "frame": 1253,
+  "text": "<action>press ArrowUp</action><count>1</count>"
+ },
+ {
+  "frame": 1260,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1275,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1290,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1306,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1322,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1337,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1352,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1368,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1383,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1399,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1414,
+  "text": "<action>wait</action><count>10</count>"
+ },
+ {
+  "frame": 1429,
+  "text": "<action>wait</action><count>10</count>"
+ }
+]

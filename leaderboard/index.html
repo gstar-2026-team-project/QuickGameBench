@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickGameBench leaderboard</title>
+<meta name="description" content="Each AI system's score on each realtime game">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea2ff'/%3E%3Cpath d='M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z' fill='%2312141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../games/site-bar.css">
+<link rel="stylesheet" href="leaderboard.css">
+<script src="table.js"></script>
+<script src="../games/username.js"></script>
+</head>
+<body>
+<header class="top" data-current="leaderboard"></header>
+<script src="../games/site-bar.js"></script>
+<div class="head wrap">
+  <h1>Leaderboard</h1>
+  <p>Each system's score on each game.</p>
+  <p id="status" class="error" hidden></p>
+</div>
+<div class="scroller wrap"><table><thead></thead><tbody></tbody></table></div>
+<script>
+// The rows are rows.json, which harbor/leaderboard_rows.py writes with the Hub's rows, and the human panel's,
+// the average of humans/rows.json. The homepage (../index.html) ranks the same rows as bars.
+
+// A model shows without the organization before its slash, Qwen/Qwen4-35B-A3B-FP8 as Qwen4-35B-A3B-FP8,
+// and its whole name, as rows.json and the Hub have it, shows when pointed at.
+const shortModel = model => (model || "").split("/").pop();
+
+// The Type, with LLMs and decision models both as AI.
+const TYPE = { script: "Script", reasoning: "AI", decision: "AI", human: "People" };
+
+// With ?summary=true, each agent shows only its best row, the first of its rows in ranked order.
+const SUMMARY = new URLSearchParams(location.search).get("summary") === "true";
+const bestPerAgent = rows => rows.filter((row, i) => rows.findIndex(other => other.agent === row.agent) === i);
+
+// Humans have a leaderboard of their own, so their row, human-panel, links to it, with the average at the top of it:
+// on each game, the mean of the panel's runs, and the mean of those. It has no cost.
+const humanRow = humans => ({
+  agent: "human-panel", model: "", type: "human", trials: "humans/", cost: null,
+  performance: humans?.average?.performance ?? null, games: humans?.average?.games ?? {}, people: humans?.rows.length ?? 0,
+});
+
+// The scripts are not ranked, as they mark the two ends: the oracle what the games allow at best, and idle-agent what
+// doing nothing scores. A script that does better than every ranked row goes above them, and any other below them.
+// The rest, human-panel among them, are ranked by performance, rows with the same performance sharing a rank.
+function ordered(rows) {
+  const ranked = rows.filter(row => row.type !== "script" && row.performance != null).sort((a, b) => b.performance - a.performance);
+  const best = Math.max(...ranked.map(row => row.performance));
+  const scripts = rows.filter(row => row.type === "script").map(row => ({ ...row, rank: null }));
+  return [
+    ...scripts.filter(row => row.performance > best),
+    ...ranked.map(row => ({ ...row, rank: 1 + ranked.filter(other => other.performance > row.performance).length })),
+    ...rows.filter(row => row.type !== "script" && row.performance == null),
+    ...scripts.filter(row => !(row.performance > best)),
+  ];
+}
+
+// The agent links to its trials on the Hub, with its model under it. An agent with no model has half a model's line
+// above its name and half below instead, so every row is the same height and its name is in the middle.
+function agentCell(row) {
+  const td = linkCell(row.agent, row.trials, "name");
+  if (row.model) td.append(cell("small", shortModel(row.model), "", row.model));
+  else {
+    td.prepend(cell("small", "", "half"));
+    td.append(cell("small", "", "half"));
+  }
+  return td;
+}
+
+// A game's result links to its trace on the Hub, and human-panel's, a mean of the panel's runs, says how many. The mean of
+// several plays links to the first one's, and says what each scored.
+function gameCell(result, className) {
+  if (!result) return valueCell(null, className);
+  const text = gameDecimals(result.performance);
+  const plays = result.plays && `The mean of ${result.plays.length} plays: ${result.plays.map(play => gameDecimals(play.performance)).join(", ")}. This opens the first.`;
+  if (result.trace) return scored(linkCell(text, result.trace, className, plays), result.performance);
+  return scored(cell("td", text, className, `The mean of ${result.people} ${result.people === 1 ? "person's" : "people's"} best`), result.performance);
+}
+
+async function load() {
+  const status = document.getElementById("status");
+  const json = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+  const [board, humans] = await Promise.all([json("rows.json"), json("humans/rows.json")]);
+  if (!board) {
+    status.hidden = false;
+    status.textContent = "Could not read the leaderboard.";
+    return;
+  }
+  const { games } = board;
+  const rows = ordered([...(SUMMARY ? bestPerAgent(board.rows) : board.rows), humanRow(humans)]);
+
+  const head = document.createElement("tr");
+  head.append(
+    cell("th", "#", "rank"),
+    cell("th", "Agent", "name"),
+    cell("th", "Type", "total"),
+    cell("th", "Performance", "mean total"),
+    cell("th", "Cost", "number total last"),
+    // A line splits the totals from the games.
+    ...games.map((game, index) => gameHead(game, index ? "number game" : "number split game")),
+  );
+  document.querySelector("thead").append(head);
+  document.querySelector("table").style.setProperty("--game-chars", Math.max(...games.map(game => twoLineChars(game.title))));
+
+  for (const row of rows) {
+    const tr = document.createElement("tr");
+    // An agent with no model, such as the oracle or idle-agent, calls no model, so its cost shows as "-", not $0.00.
+    const cost = row.model ? row.cost : null;
+    const performance = row.performance == null ? valueCell(null, "mean total") : scored(valueCell(decimals(row.performance), "mean ranked total"), row.performance);
+    tr.append(cell("td", row.rank ?? "", "rank"), agentCell(row), valueCell(TYPE[row.type] || row.type, "total"), performance, valueCell(cost, "number total last"));
+    games.forEach((game, index) => tr.append(gameCell(row.games[game.name], index ? "number game" : "number split game")));
+    document.querySelector("tbody").append(tr);
+  }
+
+  // The rank, the agent and the totals stay in place.
+  stick(head, 5);
+}
+
+load();
+</script>
+</body>
+</html>

@@ -1,0 +1,570 @@
+[
+ {
+  "frame": 8,
+  "text": "<action>move 524 551</action><count>1</count>"
+ },
+ {
+  "frame": 17,
+  "text": "<action>move 520 550</action><count>1</count>"
+ },
+ {
+  "frame": 25,
+  "text": "<action>move 520 550</action><count>1</count>"
+ },
+ {
+  "frame": 32,
+  "text": "<action>move 520 550</action><count>1</count>"
+ },
+ {
+  "frame": 39,
+  "text": "<action>move 520 550</action><count>1</count>"
+ },
+ {
+  "frame": 48,
+  "text": "<action>move 520 550</action><count>1</count>"
+ },
+ {
+  "frame": 55,
+  "text": "<action>move 500 200</action><count>1</count>"
+ },
+ {
+  "frame": 62,
+  "text": "<action>move 500 200</action><count>1</count>"
+ },
+ {
+  "frame": 70,
+  "text": "<action>move 450 600</action><count>1</count>"
+ },
+ {
+  "frame": 77,
+  "text": "<action>move 450 600</action><count>1</count>"
+ },
+ {
+  "frame": 84,
+  "text": "<action>move 450 600</action><count>1</count>"
+ },
+ {
+  "frame": 91,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 98,
+  "text": "<action>move 400 250</action><count>1</count>"
+ },
+ {
+  "frame": 106,
+  "text": "<action>move 400 250</action><count>1</count>"
+ },
+ {
+  "frame": 114,
+  "text": "<action>move 550 380</action><count>1</count>"
+ },
+ {
+  "frame": 122,
+  "text": "<action>move 600 380</action><count>1</count>"
+ },
+ {
+  "frame": 130,
+  "text": "<action>move 600 380</action><count>1</count>"
+ },
+ {
+  "frame": 139,
+  "text": "<action>move 472 707</action><count>1</count>"
+ },
+ {
+  "frame": 147,
+  "text": "<action>move 400 728</action><count>1</count>"
+ },
+ {
+  "frame": 156,
+  "text": "<action>move 350 300</action><count>1</count>"
+ },
+ {
+  "frame": 165,
+  "text": "<action>move 300 300</action><count>1</count>"
+ },
+ {
+  "frame": 173,
+  "text": "<action>move 300 500</action><count>1</count>"
+ },
+ {
+  "frame": 182,
+  "text": "<action>move 300 500</action><count>1</count>"
+ },
+ {
+  "frame": 190,
+  "text": "<action>move 300 500</action><count>1</count>"
+ },
+ {
+  "frame": 198,
+  "text": "<action>move 184 151</action><count>1</count>"
+ },
+ {
+  "frame": 207,
+  "text": "<action>move 461 506</action><count>1</count>"
+ },
+ {
+  "frame": 215,
+  "text": "<action>move 461 506</action><count>1</count>"
+ },
+ {
+  "frame": 223,
+  "text": "<action>move 350 200</action><count>1</count>"
+ },
+ {
+  "frame": 230,
+  "text": "<action>move 350 600</action><count>1</count>"
+ },
+ {
+  "frame": 239,
+  "text": "<action>move 325 650</action><count>1</count>"
+ },
+ {
+  "frame": 247,
+  "text": "<action>move 300 200</action><count>1</count>"
+ },
+ {
+  "frame": 254,
+  "text": "<action>move 305 750</action><count>1</count>"
+ },
+ {
+  "frame": 262,
+  "text": "<action>move 250 710</action><count>1</count>"
+ },
+ {
+  "frame": 271,
+  "text": "<action>move 620 350</action><count>1</count>"
+ },
+ {
+  "frame": 279,
+  "text": "<action>move 620 350</action><count>1</count>"
+ },
+ {
+  "frame": 288,
+  "text": "<action>move 400 200</action><count>1</count>"
+ },
+ {
+  "frame": 295,
+  "text": "<action>move 500 500</action><count>1</count>"
+ },
+ {
+  "frame": 302,
+  "text": "<action>move 592 674</action><count>1</count>"
+ },
+ {
+  "frame": 310,
+  "text": "<action>move 400 200</action><count>1</count>"
+ },
+ {
+  "frame": 319,
+  "text": "<action>move 400 200</action><count>1</count>"
+ },
+ {
+  "frame": 327,
+  "text": "<action>move 550 300</action><count>1</count>"
+ },
+ {
+  "frame": 334,
+  "text": "<action>move 600 350</action><count>1</count>"
+ },
+ {
+  "frame": 343,
+  "text": "<action>move 500 600</action><count>1</count>"
+ },
+ {
+  "frame": 351,
+  "text": "<action>move 200 300</action><count>1</count>"
+ },
+ {
+  "frame": 358,
+  "text": "<action>move 200 250</action><count>1</count>"
+ },
+ {
+  "frame": 366,
+  "text": "<action>move 460 673</action><count>1</count>"
+ },
+ {
+  "frame": 373,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 379,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 385,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 392,
+  "text": "<action>move 100 200</action><count>1</count>"
+ },
+ {
+  "frame": 399,
+  "text": "<action>move 100 200</action><count>1</count>"
+ },
+ {
+  "frame": 406,
+  "text": "<action>move 300 500</action><count>1</count>"
+ },
+ {
+  "frame": 413,
+  "text": "<action>move 200 250</action><count>1</count>"
+ },
+ {
+  "frame": 420,
+  "text": "<action>move 200 250</action><count>1</count>"
+ },
+ {
+  "frame": 428,
+  "text": "<action>move 544 343</action><count>1</count>"
+ },
+ {
+  "frame": 436,
+  "text": "<action>move 544 343</action><count>1</count>"
+ },
+ {
+  "frame": 443,
+  "text": "<action>move 544 343</action><count>1</count>"
+ },
+ {
+  "frame": 451,
+  "text": "<action>move 500 400</action><count>1</count>"
+ },
+ {
+  "frame": 459,
+  "text": "<action>move 620 330</action><count>1</count>"
+ },
+ {
+  "frame": 466,
+  "text": "<action>move 625 332</action><count>1</count>"
+ },
+ {
+  "frame": 474,
+  "text": "<action>move 625 300</action><count>1</count>"
+ },
+ {
+  "frame": 482,
+  "text": "<action>move 625 300</action><count>1</count>"
+ },
+ {
+  "frame": 489,
+  "text": "<action>move 500 700</action><count>1</count>"
+ },
+ {
+  "frame": 497,
+  "text": "<action>move 300 400</action><count>1</count>"
+ },
+ {
+  "frame": 504,
+  "text": "<action>move 200 300</action><count>1</count>"
+ },
+ {
+  "frame": 511,
+  "text": "<action>move 500 700</action><count>1</count>"
+ },
+ {
+  "frame": 520,
+  "text": "<action>move 300 350</action><count>1</count>"
+ },
+ {
+  "frame": 527,
+  "text": "<action>move 200 350</action><count>1</count>"
+ },
+ {
+  "frame": 534,
+  "text": "<action>move 400 600</action><count>1</count>"
+ },
+ {
+  "frame": 542,
+  "text": "<action>move 400 600</action><count>1</count>"
+ },
+ {
+  "frame": 550,
+  "text": "<action>move 300 300</action><count>1</count>"
+ },
+ {
+  "frame": 557,
+  "text": "<action>move 200 260</action><count>1</count>"
+ },
+ {
+  "frame": 565,
+  "text": "<action>move 400 200</action><count>1</count>"
+ },
+ {
+  "frame": 573,
+  "text": "<action>move 437 146</action><count>1</count>"
+ },
+ {
+  "frame": 580,
+  "text": "<action>move 500 300</action><count>1</count>"
+ },
+ {
+  "frame": 588,
+  "text": "<action>move 300 749</action><count>1</count>"
+ },
+ {
+  "frame": 596,
+  "text": "<action>move 250 750</action><count>1</count>"
+ },
+ {
+  "frame": 604,
+  "text": "<action>move 500 300</action><count>1</count>"
+ },
+ {
+  "frame": 613,
+  "text": "<action>move 500 300</action><count>1</count>"
+ },
+ {
+  "frame": 620,
+  "text": "<action>move 512 693</action><count>1</count>"
+ },
+ {
+  "frame": 626,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 633,
+  "text": "<action>move 650 500</action><count>1</count>"
+ },
+ {
+  "frame": 640,
+  "text": "<action>move 550 300</action><count>1</count>"
+ },
+ {
+  "frame": 648,
+  "text": "<action>move 500 300</action><count>1</count>"
+ },
+ {
+  "frame": 655,
+  "text": "<action>move 450 700</action><count>1</count>"
+ },
+ {
+  "frame": 662,
+  "text": "<action>move 300 500</action><count>1</count>"
+ },
+ {
+  "frame": 669,
+  "text": "<action>move 200 300</action><count>1</count>"
+ },
+ {
+  "frame": 677,
+  "text": "<action>move 350 414</action><count>1</count>"
+ },
+ {
+  "frame": 684,
+  "text": "<action>move 200 200</action><count>1</count>"
+ },
+ {
+  "frame": 691,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 698,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 705,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 713,
+  "text": "<action>move 450 650</action><count>1</count>"
+ },
+ {
+  "frame": 721,
+  "text": "<action>move 450 709</action><count>1</count>"
+ },
+ {
+  "frame": 730,
+  "text": "<action>move 450 700</action><count>1</count>"
+ },
+ {
+  "frame": 737,
+  "text": "<action>move 400 400</action><count>1</count>"
+ },
+ {
+  "frame": 745,
+  "text": "<action>move 500 520</action><count>1</count>"
+ },
+ {
+  "frame": 752,
+  "text": "<action>move 300 300</action><count>1</count>"
+ },
+ {
+  "frame": 759,
+  "text": "<action>move 200 300</action><count>1</count>"
+ },
+ {
+  "frame": 767,
+  "text": "<action>move 576 430</action><count>1</count>"
+ },
+ {
+  "frame": 775,
+  "text": "<action>move 450 700</action><count>1</count>"
+ },
+ {
+  "frame": 783,
+  "text": "<action>move 100 300</action><count>1</count>"
+ },
+ {
+  "frame": 792,
+  "text": "<action>move 100 350</action><count>1</count>"
+ },
+ {
+  "frame": 800,
+  "text": "<action>move 200 350</action><count>1</count>"
+ },
+ {
+  "frame": 808,
+  "text": "<action>move 300 450</action><count>1</count>"
+ },
+ {
+  "frame": 815,
+  "text": "<action>move 400 700</action><count>1</count>"
+ },
+ {
+  "frame": 823,
+  "text": "<action>move 200 300</action><count>1</count>"
+ },
+ {
+  "frame": 832,
+  "text": "<action>move 500 700</action><count>1</count>"
+ },
+ {
+  "frame": 839,
+  "text": "<action>move 350 300</action><count>1</count>"
+ },
+ {
+  "frame": 847,
+  "text": "<action>move 374 322</action><count>1</count>"
+ },
+ {
+  "frame": 854,
+  "text": "<action>move 450 700</action><count>1</count>"
+ },
+ {
+  "frame": 862,
+  "text": "<action>move 500 500</action><count>1</count>"
+ },
+ {
+  "frame": 868,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 876,
+  "text": "<action>move 600 500</action><count>1</count>"
+ },
+ {
+  "frame": 885,
+  "text": "<action>move 700 550</action><count>1</count>"
+ },
+ {
+  "frame": 892,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 900,
+  "text": "<action>move 762 600</action><count>1</count>"
+ },
+ {
+  "frame": 908,
+  "text": "<action>move 250 631</action><count>1</count>"
+ },
+ {
+  "frame": 917,
+  "text": "<action>move 250 650</action><count>1</count>"
+ },
+ {
+  "frame": 925,
+  "text": "<action>move 450 200</action><count>1</count>"
+ },
+ {
+  "frame": 932,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 940,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 948,
+  "text": "<action>move 100 450</action><count>1</count>"
+ },
+ {
+  "frame": 956,
+  "text": "<action>move 100 450</action><count>1</count>"
+ },
+ {
+  "frame": 962,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 969,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 977,
+  "text": "<action>move 500 477</action><count>1</count>"
+ },
+ {
+  "frame": 984,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 991,
+  "text": "<action>move 300 300</action><count>1</count>"
+ },
+ {
+  "frame": 998,
+  "text": "<action>move 300 300</action><count>1</count>"
+ },
+ {
+  "frame": 1007,
+  "text": "<action>move 500 700</action><count>1</count>"
+ },
+ {
+  "frame": 1014,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1022,
+  "text": "<action>move 250 200</action><count>1</count>"
+ },
+ {
+  "frame": 1028,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1036,
+  "text": "<action>move 150 450</action><count>1</count>"
+ },
+ {
+  "frame": 1044,
+  "text": "<action>move 100 700</action><count>1</count>"
+ },
+ {
+  "frame": 1051,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1057,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1064,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1070,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1076,
+  "text": "<action>wait</action><count>1</count>"
+ },
+ {
+  "frame": 1085,
+  "text": "<action>wait</action><count>1</count>"
+ }
+]

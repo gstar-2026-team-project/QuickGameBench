@@ -1,0 +1,1122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>QuickGameBench</title>
+<meta name="description" content="Short browser games that keep moving while the player thinks, and how AI and people score on them">
+<meta property="og:title" content="QuickGameBench">
+<meta property="og:description" content="Can AI match human performance on short realtime browser games?">
+<link rel="canonical" href="https://quickgamebench.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickGameBench">
+<meta property="og:url" content="https://quickgamebench.com/">
+<!-- Made by preview/card.py. -->
+<meta property="og:image" content="https://quickgamebench.com/preview/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="QuickGameBench: can AI match human performance on short realtime browser games?">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quickgamebench.com/preview/card.png">
+<script src="leaderboard/table.js"></script>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea2ff'/%3E%3Cpath d='M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z' fill='%2312141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="games/site-bar.css">
+<style>
+  /* The site's homepage, in the player's colors (games/player.css), with prose in a sans-serif and figures in monospace. */
+  :root {
+    --bg: #12141c; --panel: #1a1d27; --raised: #212533; --line: #2a2e3b; --fg: #e7eaef; --muted: #98a1ae; --accent: #6ea2ff;
+    /* Prose, which is read at length, lighter than the labels' grey. */
+    --text: #c5cad3;
+    --good: #5fd38d; --partial: #f2c94c; --warn: #ff6b6b;
+    /* The ranking's human panel. */
+    --human: #aab2bf;
+    /* The charts' makers, each with its own (MAKERS below), a step of the same eight hues for the dark page. */
+    --maker-1: #3987e5; --maker-2: #d95926; --maker-3: #199e70; --maker-4: #c98500;
+    --maker-5: #d55181; --maker-6: #008300; --maker-7: #9085e9; --maker-8: #e66767;
+    --head: #0e1016; --on-accent: #0b0d13; --top-bg: rgba(18, 20, 28, 0.88);
+    --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+    --mono: ui-monospace, Menlo, Consolas, monospace;
+  }
+  /* With ?style=light (leaderboard/table.js), the same page on white, with the light colors of the leaderboards' tables. */
+  :root[data-style="light"] {
+    color-scheme: light;
+    --bg: #f4f5f7; --panel: #ffffff; --raised: #ffffff; --line: #dde1e7; --fg: #1c2029; --muted: #5f6877; --accent: #2557c7;
+    --text: #3b4250;
+    --good: #18804a; --partial: #8a6a00; --warn: #c8322f;
+    --human: #8b93a1;
+    --maker-1: #2a78d6; --maker-2: #eb6834; --maker-3: #1baf7a; --maker-4: #eda100;
+    --maker-5: #e87ba4; --maker-6: #008300; --maker-7: #6250d6; --maker-8: #e34948;
+    --head: #eef0f3; --on-accent: #ffffff; --top-bg: rgba(244, 245, 247, 0.88);
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html { scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .mono { font-family: var(--mono); }
+
+  /* The site's bar along the top (games/site-bar.css), which here stays in place. */
+  .top { position: sticky; top: 0; z-index: 10; background: var(--top-bg); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); }
+
+  /* The opening: what the benchmark is, with the leaderboard straight under it. */
+  .hero { padding: 72px 0 32px; }
+  .eyebrow { margin: 0 0 14px; font: 14px/1.4 var(--mono); color: var(--muted); }
+  h1 { margin: 0 0 20px; font-size: clamp(42px, 6.4vw, 72px); line-height: 1; letter-spacing: -0.03em; }
+  .lead { margin: 0; font-size: clamp(20px, 2.3vw, 24px); line-height: 1.35; letter-spacing: -0.01em; }
+
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .hero + section { padding-top: 0; border-top: 0; }
+  h2 { margin: 0 0 12px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.02em; }
+  .intro { margin: 0 0 32px; color: var(--text); max-width: 42em; }
+  .more { display: inline-block; margin-top: 28px; font-weight: 600; }
+
+  /* The leaderboard, a row for each system and model: its rank, its harness, its score as a bar along one axis from 0
+     to 1, with its 95% confidence interval, which comes apart into its games when clicked, and its score. */
+  /* Under the question, a button each for the paper, the code, the Harbor Hub and the whole ranking, the paper's filled. */
+  .actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 24px 0 0; }
+  .action { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: 600 14px var(--sans); cursor: pointer; }
+  .action:hover { border-color: var(--muted); text-decoration: none; }
+  .action svg { width: 16px; height: 16px; flex: none; }
+  .action.primary { border-color: var(--accent); background: var(--accent); color: var(--on-accent); }
+  .action.primary:hover { filter: brightness(1.1); }
+  /* The ranking's toggle: both labels share one cell, so the button is as wide as the longer whichever shows. */
+  .toggle .labels { display: inline-grid; }
+  .toggle .labels span { grid-area: 1 / 1; }
+  .toggle .off { visibility: hidden; }
+  .chart { position: relative; }
+  /* The names give way before the bars do. */
+  .head, .row { display: grid; grid-template-columns: 32px minmax(0, 220px) minmax(0, 150px) minmax(280px, 1fr) 64px; grid-template-areas: "rank who harness track value"; align-items: center; column-gap: 16px; }
+  .head { padding-bottom: 10px; border-bottom: 1px solid var(--line); font: 13px var(--mono); color: var(--muted); }
+  .head .who { grid-area: who; }
+  .head .harness { grid-area: harness; }
+  .head .value { grid-area: value; text-align: right; }
+  /* The axis's ticks, over the bars, at 0, 0.25, 0.5, 0.75 and 1. */
+  .axis { grid-area: track; position: relative; height: 1.2em; letter-spacing: 0; text-transform: none; }
+  .axis span { position: absolute; transform: translateX(-50%); font-variant-numeric: tabular-nums; }
+  .axis span:first-child { transform: none; }
+  .axis span:last-child { transform: translateX(-100%); }
+  .row { min-height: 52px; border-bottom: 1px solid var(--line); }
+  .row:hover, .row:focus-within { background: var(--panel); }
+  .row .rank { grid-area: rank; text-align: right; font: 14px var(--mono); color: var(--muted); }
+  .head .who, .row .who { min-width: 0; }
+  .row .who { grid-area: who; color: var(--fg); outline: none; }
+  .row a.who:hover { text-decoration: none; }
+  .row a.who:hover b, .row .who:focus-visible b { text-decoration: underline; }
+  .row .who b, .row .harness { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .row .who b { font-weight: 600; font-size: 15px; }
+  .row .harness { grid-area: harness; min-width: 0; font: 14px var(--mono); color: var(--muted); }
+  .row .value { grid-area: value; text-align: right; font: 600 15px var(--mono); font-variant-numeric: tabular-nums; }
+  /* A row's lane, --lane high, the same with its bar apart as together, so no row moves, its gridlines hairlines at
+     each tick, gone while its bar is apart. --thick is the bar's thickness, and --column a game's column, from 0 at its
+     foot to 1 at its top. */
+  .track { --lane: 52px; --thick: 16px; --column: calc(var(--lane) - 8px); --ease: cubic-bezier(0.2, 0.7, 0.3, 1); grid-area: track; position: relative; height: var(--lane); }
+  .track::before { content: ""; position: absolute; inset: 0; transition: opacity 0.3s;
+    background: linear-gradient(var(--line), var(--line)) 0 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 25% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 50% 0 / 1px 100% no-repeat, linear-gradient(var(--line), var(--line)) 75% 0 / 1px 100% no-repeat,
+      linear-gradient(var(--line), var(--line)) 100% 0 / 1px 100% no-repeat; }
+  .track.open::before { opacity: 0; }
+  .row:has(.parts) { cursor: pointer; }
+  .parts { outline: none; }
+  .parts:focus-visible { box-shadow: 0 0 0 2px var(--accent); border-radius: 4px; }
+  /* The bar grows from 0 to its score as the ranking appears, row after row, as do the rows Full leaderboard brings in, and its
+     interval shows once it has. */
+  .parts .bar { position: absolute; left: 0; bottom: calc((var(--lane) - var(--thick)) / 2); height: var(--thick); border-radius: 0 4px 4px 0; background: var(--swatch);
+    transform-origin: left; animation: grow 0.6s var(--ease) both; animation-delay: calc(var(--row, 0) * 35ms); }
+  .parts .extras { position: absolute; inset: 0; transition: opacity 0.3s; }
+  .parts .ci { position: absolute; top: 50%; height: 12px; margin-top: -6px; border: solid var(--fg); border-width: 0 2px;
+    background: linear-gradient(var(--fg), var(--fg)) center / 100% 2px no-repeat; filter: drop-shadow(0 0 1px var(--bg));
+    animation: appear 0.3s ease both; animation-delay: calc(var(--row, 0) * 35ms + 0.45s); }
+  @keyframes grow { from { transform: scaleX(0); } }
+  @keyframes appear { from { opacity: 0; } }
+  .parts.open .bar, .parts.closing .bar { visibility: hidden; }
+  .parts.open .extras, .parts.closing .extras { opacity: 0; }
+  /* Each game's column, a hatched one for a game not played, and its share of the bar, which goes to it, rising to the
+     game's best play, filled as graduated() says, and else to its performance. */
+  .parts .cell, .parts.open .piece { left: calc(var(--i) * 100% / var(--n) + 1.5px); width: calc(100% / var(--n) - 3px); bottom: calc((var(--lane) - var(--column)) / 2); }
+  .parts .cell { position: absolute; height: var(--column); background: var(--line); opacity: 0; pointer-events: none; transition: opacity 0.3s; }
+  .parts .cell.missing { background: repeating-linear-gradient(135deg, var(--line) 0 2px, transparent 2px 5px); }
+  .parts.open .cell { opacity: 1; }
+  .parts .piece { position: absolute; left: calc(var(--start) * 100%); width: calc(var(--score) * 100% / var(--n)); bottom: calc((var(--lane) - var(--thick)) / 2); height: var(--thick);
+    background: var(--swatch); visibility: hidden; pointer-events: none;
+    transition: left 0.5s var(--ease), width 0.5s var(--ease), bottom 0.5s var(--ease), height 0.5s var(--ease), border-radius 0.5s; transition-delay: calc(var(--i) * 15ms); }
+  .parts.open .piece, .parts.closing .piece { visibility: visible; }
+  .parts.open .piece { height: calc(var(--column) * var(--top, var(--score))); background: var(--fill, var(--swatch)); border-radius: 2px 2px 0 0; }
+  .tip { position: absolute; z-index: 5; width: max-content; max-width: 300px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--raised); box-shadow: 0 10px 28px rgba(0, 0, 0, 0.45); font-size: 13px; pointer-events: none; }
+  .tip b { display: block; margin-bottom: 4px; font-size: 14px; }
+  .tip dl { display: grid; grid-template-columns: auto auto; gap: 2px 14px; margin: 0; }
+  .tip dt { color: var(--muted); }
+  .tip dd { margin: 0; font-family: var(--mono); }
+  .tip .hint { margin: 8px 0 0; color: var(--muted); font-size: 13px; }
+  .tip .hint:first-child { margin-top: 0; }
+  /* Pinned by a click on a game's column, its links, one under another, each play's with its performance on its right. */
+  .tip.pinned { pointer-events: auto; }
+  .tip .actions { display: grid; gap: 6px; margin-top: 8px; }
+  .tip .actions a { display: flex; justify-content: space-between; gap: 18px; padding: 5px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 600 13px var(--sans); }
+  .tip .actions a:hover { border-color: var(--muted); text-decoration: none; }
+  .tip .actions span { font: 13px var(--mono); font-variant-numeric: tabular-nums; }
+  /* A game's tip holds both its hint and its links, and keeps the one it does not show in its width but out of sight,
+     the links until it is pinned and the hint once it is, so a click does not change its width or its place. */
+  .tip:not(.pinned) .actions, .tip.pinned .hint { height: 0; margin: 0; overflow: hidden; visibility: hidden; }
+
+  /* A section's heading, with tabs beside it, as the replays have. */
+  .section-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-bottom: 12px; }
+  .section-head h2 { margin: 0; }
+  .tabs { display: inline-flex; gap: 2px; padding: 3px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); }
+  .tabs button { padding: 6px 14px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: 600 14px var(--sans); cursor: pointer; }
+  .tabs button:hover { color: var(--fg); }
+  .tabs button[aria-selected="true"] { background: var(--raised); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+
+
+  /* Replays: whole games, side by side, each at its own speed (framework/replay.py renders them, replays/website/README.md). */
+  .replay-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .replays { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 24px 0 0; }
+  .replay { margin: 0; }
+  .replay img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 10px; background: #000; box-shadow: 0 0 0 1px var(--line); }
+  .replay figcaption { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; margin-top: 12px; }
+  .replay figcaption b { font-size: 16px; }
+  .replay figcaption .value { grid-row: 1 / span 2; grid-column: 2; align-self: center; font: 600 18px var(--mono); }
+  .replay figcaption small { color: var(--muted); font: 13px var(--mono); }
+  .replay figcaption b a { color: inherit; }
+  .replay figcaption b a:hover { color: var(--accent); text-decoration: none; }
+  /* A model's latest output, as it played, with the time it came out: two lines, always, so the box neither jumps nor
+     takes room it seldom needs. A longer output ends in an ellipsis, and a click opens the box to the whole of it, and another closes it. */
+  .console { display: grid; grid-template-columns: 4.2em 1fr; gap: 8px; align-content: start; margin: 12px 0 0; padding: 6px 10px;
+    min-height: calc(2 * 1.45em + 14px); overflow: hidden; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); font: 13px/1.45 var(--mono); }
+  .console time { color: var(--muted); font-variant-numeric: tabular-nums; }
+  .console { cursor: pointer; }
+  .console:hover, .console:focus-visible { border-color: var(--muted); outline: none; }
+  .console code { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
+    color: var(--fg); font: inherit; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .console[aria-expanded="true"] code { display: block; -webkit-line-clamp: unset; line-clamp: none; }
+
+  /* The games, a tile for each, five to a row, that plays it in a window on this page. */
+  .tiles { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .tile { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--fg); }
+  .tile:hover { text-decoration: none; border-color: var(--accent); }
+  .tile img { display: block; width: 100%; height: auto; aspect-ratio: 1; background: #000; }
+
+  /* A game, played in a window on this page: the game, and beside it, once a game is over, how each played it. */
+  .play { --side: 330px; --game: min(768px, calc(100vh - 48px), calc(100vw - 48px - var(--side))); max-width: none; max-height: none; padding: 0; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--bg); color: var(--fg); }
+  /* As tall as the game, with the scores scrolling beside it. */
+  .play[open] { display: grid; height: calc(var(--game) + 2px); grid-template-columns: var(--game) var(--side); grid-template-rows: auto minmax(0, 1fr); grid-template-areas: "game top" "game scores"; }
+  .play::backdrop { background: rgba(5, 6, 10, 0.8); }
+  .play-game { grid-area: game; width: var(--game); height: var(--game); background: #000; }
+  .play-game iframe { display: block; width: 100%; height: 100%; border: 0; }
+  .play-top { grid-area: top; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .play-top h3 { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 17px; }
+  .play-close { flex: none; width: 32px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 20px/1 var(--sans); cursor: pointer; }
+  .play-close:hover { border-color: var(--muted); }
+  .play-side { grid-area: scores; min-height: 0; overflow-y: auto; border-left: 1px solid var(--line); }
+  .play-show { margin: 16px; padding: 7px 14px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 600 14px var(--sans); cursor: pointer; }
+  .play-show:hover { border-color: var(--muted); }
+  .play-scores { margin: 0; padding: 6px 16px 12px; list-style: none; }
+  .play-scores .score { display: grid; grid-template-columns: minmax(0, 1fr) 56px 44px; align-items: center; gap: 10px; width: calc(100% + 12px); margin: 0 -6px; padding: 5px 6px; border: 0; border-radius: 6px; background: none; color: var(--fg); font: inherit; text-align: left; }
+  .play-scores .actions { padding: 4px 0 8px; }
+  .play-scores .actions a { display: inline-block; padding: 4px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 600 12px var(--sans); }
+  .play-scores .actions a:hover { border-color: var(--muted); text-decoration: none; }
+  .play-scores b, .play-scores small { display: block; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+  .play-scores b { font-weight: 600; font-size: 14px; }
+  .play-scores small { font: 13px var(--mono); color: var(--muted); }
+  .play-scores .bar { height: 6px; overflow: hidden; border-radius: 3px; background: var(--line); }
+  .play-scores .bar i { display: block; height: 100%; background: var(--swatch); }
+  /* The person's own game, once it is over, in its place among them. */
+  .play-scores li.you .score { box-shadow: inset 0 0 0 1px var(--accent); }
+  .play-scores li.you b { color: var(--accent); }
+  .play-scores .value { text-align: right; font: 600 13px var(--mono); font-variant-numeric: tabular-nums; }
+  .zero { color: var(--warn); }
+  .partial { color: var(--partial); }
+  .full { color: var(--good); }
+  .none { color: var(--muted); }
+
+  /* How a game is run and graded, in four steps. */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 28px; counter-reset: step; }
+  .step { position: relative; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); }
+  .step:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -22px; transform: translateY(-50%); color: var(--muted); }
+  .step .eyebrow { margin-bottom: 10px; color: var(--accent); }
+  .step h3 { margin: 0 0 8px; font-size: 17px; }
+  .step p { margin: 0; font-size: 15px; color: var(--text); }
+
+  /* The ways to test, each a card, one above the other, with who it is for above it. */
+  .testing { display: grid; gap: 10px; margin-top: 32px; }
+  .testing > p { margin: 0; color: var(--text); }  /* as the sections' intros */
+  .testing .report + p { margin-top: 18px; }
+  /* Where to start: the exam's address, and the command, which a click selects whole for copying, so its card is no link
+     and its title and description lead to the Hub's dataset instead, lighting the card as a linked card does. */
+  .testing code { display: block; margin-top: 14px; padding: 10px 12px; border-radius: 6px; background: var(--bg); color: var(--fg); font: 13px/1.5 var(--mono); overflow-wrap: anywhere; }
+  .testing div.report code { user-select: all; }
+  .report .card-link { display: block; color: inherit; }
+  .report .card-link:hover { text-decoration: none; }
+  .report .card-link:hover h3 { color: var(--accent); }
+  div.report:has(.card-link:hover) { border-color: var(--accent); }
+  .report { display: block; padding: 20px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--fg); }
+  a.report:hover { text-decoration: none; border-color: var(--accent); }
+  .report h3 { margin: 0 0 8px; font-size: 18px; }
+  a.report:hover h3 { color: var(--accent); }
+  .report p { margin: 0; font-size: 15px; color: var(--text); }
+
+  /* The FAQ: each criticism we expect, which opens to our answer. */
+  .faq { max-width: 52em; border-top: 1px solid var(--line); }
+  .faq details { border-bottom: 1px solid var(--line); }
+  .faq summary { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 18px 0; font-size: 17px; font-weight: 600; cursor: pointer; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; flex: none; font: 20px/1 var(--mono); color: var(--muted); }
+  .faq details[open] summary::after { content: "−"; }
+  .faq summary:hover, .faq summary:focus-visible { color: var(--accent); outline: none; }
+  .faq .answer { padding: 0 0 20px; color: var(--text); }
+  .faq .answer p { margin: 0 0 10px; }
+  .faq .answer p:last-child { margin-bottom: 0; }
+  .faq code { font: 0.9em var(--mono); color: var(--fg); }
+
+  footer { padding: 48px 0 64px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted); }
+  footer .wrap { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 32px; }
+  footer p { margin: 8px 0 0; max-width: 28em; }
+  footer h4 { margin: 0 0 10px; font: 13px var(--mono); }
+  footer ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+  footer .brand { font-size: 16px; }
+
+  /* On a narrower screen each row's harness goes under its name, and its bar under both, the whole width. */
+  @media (max-width: 900px) {
+    .play { --game: min(768px, calc(100vw - 18px), calc(100vh - 200px)); }
+    .play[open] { height: fit-content; grid-template-columns: var(--game); grid-template-rows: auto var(--game) auto; grid-template-areas: "top" "game" "scores"; }
+    .play-top, .play-side { border-left: 0; }
+    .play-side { max-height: calc(100vh - var(--game) - 90px); border-top: 1px solid var(--line); }
+    .head, .row { grid-template-columns: 24px minmax(0, 1fr) 56px; grid-template-areas: "rank who value" ". harness value" ". track track"; column-gap: 10px; }
+    .head { grid-template-areas: ". who value" ". track track"; row-gap: 8px; }
+    .head .harness { display: none; }
+    .row { row-gap: 2px; padding: 10px 0; }
+    .track { --lane: 28px; margin-top: 6px; }
+    .steps { grid-template-columns: repeat(2, 1fr); }
+    .step:not(:last-child)::after { display: none; }
+    footer .wrap { grid-template-columns: 1fr 1fr; }
+    footer .about { grid-column: 1 / -1; }
+  }
+  @media (max-width: 640px) {
+    .hero { padding-top: 40px; }
+    section { padding: 56px 0; }
+    .tiles { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .replays { grid-template-columns: 1fr; gap: 28px; }
+    .steps { grid-template-columns: 1fr; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .parts .bar, .parts .ci { animation: none; }
+    .parts .piece { transition: none; }
+  }
+</style>
+<script src="games/username.js"></script>
+</head>
+<body>
+<header class="top"></header>
+<script src="games/site-bar.js"></script>
+
+<main>
+<div class="hero">
+  <div class="wrap">
+    <h1>QuickGameBench</h1>
+    <p class="lead">Can AI match human performance on short realtime browser games?</p>
+    <div class="actions">
+      <a class="action primary" href="https://gstar-2026-team-project.github.io/quickgamebench-reports/report/final-paper.pdf">Read the paper</a>
+      <a class="action" href="https://github.com/gstar-2026-team-project/realtime-framework"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></svg>GitHub</a>
+      <a class="action" href="https://hub.harborframework.com/datasets/gstar-2026-team-project/quick-game-bench"><svg viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.4"><ellipse cx="8" cy="3.5" rx="5.5" ry="2"/><path d="M2.5 3.5v9c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2v-9M2.5 8c0 1.1 2.46 2 5.5 2s5.5-.9 5.5-2"/></svg>Harbor Hub</a>
+      <button class="action toggle" id="toggle" type="button" style="visibility: hidden"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5.5 4h8M5.5 8h8M5.5 12h8" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="2.5" cy="4" r="1" fill="currentColor"/><circle cx="2.5" cy="8" r="1" fill="currentColor"/><circle cx="2.5" cy="12" r="1" fill="currentColor"/></svg><span class="labels"><span>Full leaderboard</span><span class="off">Summary</span></span></button>
+    </div>
+  </div>
+</div>
+
+<section id="leaderboard">
+  <div class="wrap">
+    <div class="head" aria-hidden="true"><span class="who">System</span><span class="harness">Harness</span>
+      <span class="axis"><span style="left: 0">0</span><span style="left: 25%">0.25</span><span style="left: 50%">0.5</span><span style="left: 75%">0.75</span><span style="left: 100%">1</span></span>
+      <span class="value">Score</span></div>
+    <div class="chart" id="chart"><p class="intro" id="chart-status" hidden></p></div>
+  </div>
+</section>
+
+<section id="replays">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>Sample replays</h2>
+      <div class="replay-controls">
+        <div class="tabs" role="tablist" aria-label="The game replayed">
+          <button type="button" role="tab" id="tab-replays-summit-rush" aria-controls="replays-summit-rush" aria-selected="true">Summit Rush</button>
+          <button type="button" role="tab" id="tab-replays-paddle-bounce" aria-controls="replays-paddle-bounce" aria-selected="false" tabindex="-1">Paddle Bounce</button>
+        </div>
+      </div>
+    </div>
+    <p class="intro">So far, AI fails some games that people find easy.</p>
+    <!-- framework/replay.py renders them from their recordings, and writes what each model output, as replays/website/README.md says. -->
+    <div id="replay-grid">
+    <div class="replays" id="replays-summit-rush" role="tabpanel" aria-labelledby="tab-replays-summit-rush">
+      <figure class="replay" data-seconds="60.04" data-actions="replays/website/summit-rush-skydive.actions.jsonl">
+        <img src="replays/website/summit-rush-skydive.webp" width="336" height="336" loading="lazy" alt="gpt-6.1-terra playing Summit Rush through openai-skydive: it drives 1,253 m of the 2,340 m to the summit in 60 seconds">
+        <figcaption><b>gpt-6.1-terra</b><span class="value partial">0.1</span>
+          <small>openai-skydive</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="gpt-6.1-terra\'s latest action, click for all of it"><time></time><code></code></p>
+      </figure>
+      <figure class="replay" data-seconds="60.04" data-outputs="replays/website/summit-rush-qwen.outputs.json">
+        <img src="replays/website/summit-rush-qwen.webp" width="336" height="336" loading="lazy" alt="Qwen4-35B-A3B-FP8 playing Summit Rush through local-inference: it drives 262 m of the 2,340 m to the summit in 60 seconds">
+        <figcaption><b>Qwen4-35B-A3B-FP8</b><span class="value partial">0.01</span>
+          <small>local-inference</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="Qwen4-35B-A3B-FP8\'s latest output, click for all of it"><time></time><code></code></p>
+      </figure>
+      <figure class="replay" data-seconds="52.96" data-actions="replays/website/summit-rush-human.actions.jsonl">
+        <img src="replays/website/summit-rush-human.webp" width="336" height="336" loading="lazy" alt="A human playing Summit Rush: the summit, all 2,340 m, in 53 seconds">
+        <figcaption><b>Human</b><span class="value full">1.0</span>
+          <small>in the browser, on this site</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="The human\'s latest action, click for all of it"><time></time><code></code></p>
+      </figure>
+    </div>
+    <div class="replays" id="replays-paddle-bounce" role="tabpanel" aria-labelledby="tab-replays-paddle-bounce" hidden>
+      <figure class="replay" data-seconds="45.04" data-actions="replays/website/paddle-bounce-skydive.actions.jsonl">
+        <img src="replays/website/paddle-bounce-skydive.webp" width="336" height="336" loading="lazy" alt="gpt-6.1-terra playing Paddle Bounce through openai-skydive: two bounces in a row in 45 seconds">
+        <figcaption><b>gpt-6.1-terra</b><span class="value partial">0.03</span>
+          <small>openai-skydive</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="gpt-6.1-terra\'s latest action, click for all of it"><time></time><code></code></p>
+      </figure>
+      <figure class="replay" data-seconds="45.04" data-outputs="replays/website/paddle-bounce-qwen.outputs.json">
+        <img src="replays/website/paddle-bounce-qwen.webp" width="336" height="336" loading="lazy" alt="Qwen4-35B-A3B-FP8 playing Paddle Bounce through local-inference: the ball never bounces off the racket in 45 seconds">
+        <figcaption><b>Qwen4-35B-A3B-FP8</b><span class="value zero">0.0</span>
+          <small>local-inference</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="Qwen4-35B-A3B-FP8\'s latest output, click for all of it"><time></time><code></code></p>
+      </figure>
+      <figure class="replay" data-seconds="9.42" data-actions="replays/website/paddle-bounce-human.actions.jsonl">
+        <img src="replays/website/paddle-bounce-human.webp" width="336" height="336" loading="lazy" alt="A human playing Paddle Bounce: five bounces in a row in 9 seconds">
+        <figcaption><b>Human</b><span class="value full">1.0</span>
+          <small>in the browser, on this site</small></figcaption>
+        <p class="console" role="button" tabindex="0" aria-expanded="false" aria-label="The human\'s latest action, click for all of it"><time></time><code></code></p>
+      </figure>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2>How it works</h2>
+    <p class="intro">People and AI play the exact same way, with the same screen and the same controls.</p>
+    <div class="steps">
+      <div class="step"><p class="eyebrow">24 fps · 1 minute</p><h3>The game runs</h3><p>Like any video game, it doesn't stop for you.</p></div>
+      <div class="step"><p class="eyebrow">768 × 768 RGB</p><h3>Frames are streamed</h3><p>Streamed live, as pixels.</p></div>
+      <div class="step"><p class="eyebrow">Keyboard and mouse</p><h3>The player acts</h3><p>Every key and click lands while the game keeps moving.</p></div>
+      <div class="step"><p class="eyebrow">0 to 1</p><h3>The run is scored</h3><p>Full credit is given if the game is cleared.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="games">
+  <div class="wrap">
+    <h2>Play a game</h2>
+    <p class="intro">We have 20 games in this benchmark. See how you compare with AI.</p>
+    <div class="tiles" id="game-grid"></div>
+  </div>
+</section>
+
+<section id="testing">
+  <div class="wrap">
+    <h2>Test with our benchmark</h2>
+    <div class="testing">
+      <p>For humans and browser agents</p>
+      <a class="report" href="exam/"><h3>Website</h3><p>Play every game in your browser, one after another.</p><code>quickgamebench.com/exam/</code></a>
+      <p>For harnesses</p>
+      <div class="report"><a class="card-link" href="https://hub.harborframework.com/datasets/gstar-2026-team-project/quick-game-bench"><h3>Harbor run</h3><p>Run an agent on every game as a Harbor task.</p></a><code>harbor run -d gstar-2026-team-project/quick-game-bench -a &lt;agent&gt; -m &lt;model&gt;</code></div>
+    </div>
+  </div>
+</section>
+<section id="faq">
+  <div class="wrap">
+    <h2>FAQ</h2>
+    <div class="faq">
+      <details>
+        <summary>How is this different from other game benchmarks?</summary>
+        <div class="answer"><p>Many well-known game benchmarks, such as ARC-AGI-3, are not realtime.</p>
+          <p>There are realtime game benchmarks.
+          The closest benchmark today is <a href="https://generalistgaming.org/">Generalist Gaming Agents</a>, which plays each game for 10 minutes.</p>
+          <p>However, we want to evaluate realtime ability directly.
+          QuickGameBench focuses on a very short horizon, games of at most a minute, so that superior but slow intelligence cannot save an AI system.
+          We curate the games so that people clearly outperform AI, by focusing on the parts of play that need adaptive decisions in real time.</p>
+          <p>We see a space for the smallest possible benchmark: short games of at most a minute each, cheap to run and cheap to train on.</p></div>
+      </details>
+      <details>
+        <summary>Why games, and not more economically meaningful tasks?</summary>
+        <div class="answer"><p>Our intention is to show that there is a class of tasks that AI cannot perform even though humans can.
+          Some games do reflect economically meaningful tasks, such as coating a saucepan with butter and driving.
+          We expect general intelligence to be able to reliably perform these tasks in simulation, before it is able to reliably perform these tasks in real life.</p></div>
+      </details>
+      <details>
+        <summary>How is the performance score calibrated?</summary>
+        <div class="answer"><p>Currently, each game scores 1 for reaching its goal.</p>
+          <p>We offer partial credit, but very sparingly.
+          For example, Summit Rush gives 0.1 for driving a third of its course, and 1.0 only for finishing.</p>
+          <p>We want to differentiate between agents that are able to make some progress and agents that are not.</p>
+          <p>The baseline scoring method is to give a pass/fail score.
+          However, partial credit is useful for rewarding agents that are at least able to make some progress on the task.</p>
+          <p>People and AI are scored on the same scale.</p></div>
+      </details>
+      <details>
+        <summary>How are human participants chosen?</summary>
+        <div class="answer"><p>The human participants are acquaintances who had never played the games.
+          The participants played the games after the final performance score calibrations were done.</p></div>
+      </details>
+      <details>
+        <summary>Is AI allowed to write code to solve the game?</summary>
+        <div class="answer"><p>Yes, AI is allowed to write code, but the game keeps running while it does.
+          So an AI system has to choose between acting directly, perhaps inaccurately, and spending tokens on a script that might act more intentionally.
+          Writing and repairing code while the game runs is one way to build a realtime AI system.</p>
+          <p>Codex can write and run JavaScript, and on Clear Two GPT-6.2 Sol <a href="https://hub.harborframework.com/orgs/gstar-2026-team-project/jobs/0e17cd9e-e494-4560-adb7-7bdbb1965a74/trials/8217c974-0848-4581-ada0-6a0a201b1303">wrote a search for where to place each piece</a>.
+          In our runs, Claude Code and the other AI systems can only send keys and clicks.</p></div>
+      </details>
+      <details>
+        <summary>Have you optimized the AI systems that play the game?</summary>
+        <div class="answer"><p>A little, mostly for speed.
+          Claude Code and Codex think at low effort and see the screen at a lower resolution, and OpenAI's realtime model runs at minimal effort.
+          The open models run on our own GPU and write each action without reasoning, with their output held to actions that can be done.
+          We tried more thinking, but it only makes a model wait longer while the game moves on.
+          We also tried a slower reasoning model that gives standing orders to a fast decision model, which acts on them, and it did not do better.</p>
+          <p>There is not much else to optimize, and we do not intend to write a long system prompt.
+          Each prompt describes the inputs and the outputs, with some general advice on acting in real time, such as “Think briefly, then commit”, and nothing about any particular game.
+          Every AI system gets the same brief a person does.</p></div>
+      </details>
+      <details>
+        <summary>Have you tried training a model to solve your games?</summary>
+        <div class="answer"><p>Yes, with reinforcement learning on open models.
+          On a single game it helps: one model more than doubled its Circles score once we rewarded each step of a drag rather than only the finished note.
+          Across many games, training lifted the games the model trained on, but on 14 games it had never seen, it did no better than before.</p>
+          <p>Learning from our scripted solutions made it worse, and so did thinking on every turn.
+          Holding the output to valid actions and running one game at a time tripled the score before any training.
+          We do not list a trained model on the leaderboard, since it would be scored on games it trained on.
+          The <a href="https://gstar-2026-team-project.github.io/quickgamebench-reports/report/final-paper.pdf">technical report</a> has the details.</p></div>
+      </details>
+      <details>
+        <summary>Can the scores be reproduced?</summary>
+        <div class="answer"><p>Each AI system is tested on each game three times.
+          We calculate an error bar on the performance of the agents.</p>
+          <p>The games are deterministic, but rerunning an AI system usually gives a different score.
+          Our goal is not to crown the best AI system, but to show that there is a kind of activity in which people clearly outperform AI.</p></div>
+      </details>
+      <details>
+        <summary>Are the games designed for humans to outperform AI?</summary>
+        <div class="answer"><p>Yes, each game is designed so that people clearly do better than AI, as the <a href="https://github.com/gstar-2026-team-project/realtime-framework/blob/main/games/REQUIREMENTS.md">game requirements</a> say.</p>
+          <p>Humans and AI systems have the same access to the games.</p>
+          <p>AI should not have access to the underlying code before playing the games.</p></div>
+      </details>
+      <details>
+        <summary>Is it unfair that closed-source models are handicapped by latency?</summary>
+        <div class="answer"><p>No, because we want to measure the product impact.
+          Whoever uses a product feels its latency, whatever the cause.
+          A server round trip takes about 300 milliseconds, and human reaction time is also about this much.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="about">
+      <a class="brand" href="./"><svg viewBox="0 0 32 32" width="26" height="26" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#6ea2ff"/><path d="M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z" fill="#12141c"/></svg>QuickGameBench</a>
+      <p>Can AI match human performance on short realtime browser games?</p>
+    </div>
+    <div>
+      <h4>Benchmark</h4>
+      <ul><li><a href="#leaderboard">Leaderboard</a></li><li><a href="leaderboard/">Every game</a></li><li><a href="leaderboard/humans/">Humans' leaderboard</a></li><li><a href="#games">Games</a></li></ul>
+    </div>
+    <div>
+      <h4>Project</h4>
+      <ul><li><a href="https://hub.harborframework.com/datasets/gstar-2026-team-project/quick-game-bench">Harbor Hub ↗</a></li><li><a href="#faq">FAQ</a></li><li><a href="#top" onclick="scrollTo(0, 0); return false">Back to top ↑</a></li></ul>
+    </div>
+  </div>
+</footer>
+
+<dialog class="play" id="play" aria-label="Game">
+  <div class="play-game" id="play-game"></div>
+  <div class="play-top"><h3 id="play-title"></h3><button class="play-close" id="play-close" type="button" aria-label="Close">×</button></div>
+  <div class="play-side">
+    <button class="play-show" id="play-show" type="button">Show AI performance</button>
+    <ol class="play-scores" id="play-scores" hidden></ol>
+  </div>
+</dialog>
+
+<script>
+// The figures, the leaderboard and the games come from the same files as the humans' leaderboard and the game pages do:
+// leaderboard/rows.json, which harbor/leaderboard_rows.py writes with the Hub's rows, leaderboard/humans/rows.json,
+// games/index.json and each game's game.json. leaderboard/table.js, loaded in the head, formats the scores.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const json = url => fetch(url).then(r => r.ok ? r.json() : null).catch(() => null);
+  const make = (tag, className, text) => {
+    const element = document.createElement(tag);
+    if (className) element.className = className;
+    if (text != null) element.textContent = text;
+    return element;
+  };
+
+  // Until the leaderboard arrives, the ranking holds as many empty rows as its summary shows, each with its lane and a
+  // line of text where the names go, so nothing below it moves when the rows come in.
+  $("chart").prepend(...Array.from({ length: 5 }, () => {
+    const row = make("div", "row"), who = make("span", "who");
+    who.append(make("b", "", "\u00a0"));
+    row.append(make("span", "rank"), who, make("span", "harness", "\u00a0"), make("span", "track"), make("span", "value"));
+    return row;
+  }));
+
+  // Each model's maker, by its name, with its own color, so a maker keeps its color whatever the view shows. qgb/ is Qwen4 as the team trained it with GRPO, our finetune, last.
+  const MAKERS = [
+    ["OpenAI", /^gpt-/i, 1], ["Anthropic", /^claude-/i, 2], ["Qwen", /^Qwen\//, 3], ["Thinking Machines", /^tml\//, 5],
+    ["NVIDIA", /^nvidia\//, 6], ["Base Labs", /^baselabs\//, 7], ["TypeSafe", /^jev-/i, 8], ["Our finetune", /^qgb\//, 4],
+  ];
+  const maker = row => MAKERS.findIndex(([, name]) => name.test(row.model || ""));
+  const swatch = row => row.type === "human" ? "var(--human)" : maker(row) < 0 ? "var(--muted)" : `var(--maker-${MAKERS[maker(row)][2]})`;
+  const makerName = row => MAKERS[maker(row)]?.[0] ?? "Other";
+  // The summary: the best row of each maker, by performance, and the human panel, as a set, what the ranking shows until
+  // "Full leaderboard". NVIDIA's, Base Labs' and TypeSafe's rows show only with all.
+  const OUT_OF_SUMMARY = new Set(["NVIDIA", "Base Labs", "TypeSafe"]);
+  function bestOfEachMaker(rows) {
+    const best = new Map();
+    for (const row of rows) {
+      if (row.type !== "human" && OUT_OF_SUMMARY.has(makerName(row))) continue;
+      const key = row.type === "human" ? "human" : maker(row) >= 0 ? maker(row) : row.model;
+      if (!best.has(key) || row.performance > best.get(key).performance) best.set(key, row);
+    }
+    return new Set(best.values());
+  }
+  // The button that switches the ranking between the summary and every row. It holds both labels, one hidden.
+  function toggleLabel(button, all) {
+    const [full, summary] = button.querySelectorAll(".labels span");
+    full.classList.toggle("off", all);
+    summary.classList.toggle("off", !all);
+  }
+
+  // A model shows without the organization before its slash, Qwen/Qwen4-35B-A3B-FP8 as Qwen4-35B-A3B-FP8,
+  // and its whole name, as rows.json and the Hub have it, shows when pointed at.
+  const shortModel = model => (model || "").split("/").pop();
+
+  // With ?summary=true, each agent shows only its best row, the first of its rows in ranked order.
+  const SUMMARY = new URLSearchParams(location.search).get("summary") === "true";
+  const bestPerAgent = rows => rows.filter((row, i) => rows.findIndex(other => other.agent === row.agent) === i);
+
+  // Humans have a leaderboard of their own, so their row, human-panel, links to it, with the average at the top of it:
+  // on each game, the mean of the panel's runs, and the mean of those. It has no cost.
+  const humanRow = humans => ({
+    agent: "human-panel", model: "", type: "human", trials: "leaderboard/humans/", cost: null,
+    performance: humans?.average?.performance ?? null, games: humans?.average?.games ?? {}, people: humans?.rows.length ?? 0,
+  });
+
+  // The scripts are not ranked, as they mark the two ends: the oracle what the games allow at best, and idle-agent what
+  // doing nothing scores. A script that does better than every ranked row goes above them, and any other below them.
+  // The rest are ranked by performance, rows with the same performance sharing a rank, with human-panel in its place among
+  // them but not numbered, as the people are what the AI systems are measured against: the best AI system is 1.
+  function ordered(rows) {
+    const ranked = rows.filter(row => row.type !== "script" && row.performance != null).sort((a, b) => b.performance - a.performance);
+    const best = Math.max(...ranked.map(row => row.performance)), ai = ranked.filter(row => row.type !== "human");
+    const scripts = rows.filter(row => row.type === "script").map(row => ({ ...row, rank: null }));
+    return [
+      ...scripts.filter(row => row.performance > best),
+      ...ranked.map(row => ({ ...row, rank: row.type === "human" ? null : 1 + ai.filter(other => other.performance > row.performance).length })),
+      ...rows.filter(row => row.type !== "script" && row.performance == null),
+      ...scripts.filter(row => !(row.performance > best)),
+    ];
+  }
+
+  // ---------- the ranking: a bar for each ranked row, which comes apart into its games ----------
+  // A row's score is a bar along one axis from 0 to 1, with the line across its end its 95% confidence interval. Clicked
+  // anywhere, its name as much as its bar, the bar comes apart into its games, each a column filled to its performance,
+  // and clicked again, it goes back together. A click on a column then pins its tip, to play the game or see each play.
+  // An AI system's name is text, not a link, and the human panel's links to the humans' leaderboard, each person's scores.
+  const clamp = value => Math.max(0, Math.min(1, value));
+
+  // The 95% confidence interval of a row's score, the mean of its games' performances, with its games as they are: the
+  // middle 95% of 10,000 scores, each from every game's plays drawn again from its own, with replacement. A game played
+  // the same every time adds nothing, so a row that played every game the same twice has none, and a row with a game
+  // played once has no interval. samples holds each game's plays. The draws are seeded, so it is the same every time.
+  function interval(samples, draws = 10000) {
+    let seed = 20261216;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) | 0;
+      let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const means = new Float64Array(draws);
+    for (let d = 0; d < draws; d++) {
+      let sum = 0;
+      for (const plays of samples) {
+        let game = 0;
+        for (let i = 0; i < plays.length; i++) game += plays[Math.floor(random() * plays.length)];
+        sum += game / plays.length;
+      }
+      means[d] = sum / samples.length;
+    }
+    means.sort();
+    return [means[Math.floor(draws * 0.025)], means[Math.ceil(draws * 0.975) - 1]];
+  }
+
+  // Each row with its plays of each game, each play's performance and where to see it: an AI system's, as rows.json
+  // lists them, with its trace on the Hub, and the human panel's, each person's best, with its recording; and from them
+  // its interval.
+  function spread(rows, people) {
+    return rows.map(row => {
+      const results = Object.entries(row.games);
+      const tries = Object.fromEntries(results.map(([name, result]) => [name, row.type === "human"
+        ? people.filter(person => name in person.games).map(person => ({ performance: person.games[name].performance, link: person.games[name].recording }))
+        : (result.plays ?? [result]).map(play => ({ performance: play.performance, link: play.trace }))]));
+      const samples = Object.values(tries).map(plays => plays.map(play => play.performance));
+      return { ...row, tries, interval: samples.length && samples.every(plays => plays.length > 1) ? interval(samples) : null };
+    });
+  }
+
+  // A game's column, filled to each of its plays, as opaque at each height as the share of its plays that reached it: with
+  // two, one at 0.5 and one at 1.0, opaque to 0.5 and half so from there to 1.0. So it holds as much color as the game's
+  // performance, the mean of its plays, from its foot to its best play, top.
+  function graduated(plays, top) {
+    const sorted = plays.map(clamp).sort((a, b) => a - b);
+    const stops = sorted.map((play, j) => `color-mix(in srgb, var(--swatch) ${(sorted.length - j) / sorted.length * 100}%, transparent) ` +
+                                          `${j ? sorted[j - 1] / top * 100 : 0}% ${play / top * 100}%`);
+    return `linear-gradient(to top, ${stops.join(", ")})`;
+  }
+
+  function chart(rows, games) {
+    const chartEl = $("chart"), tip = make("div", "tip"), n = games.length;
+    tip.hidden = true;
+    const label = row => row.type === "human" ? "Human panel" : shortModel(row.model) || row.agent;
+    const detail = row => row.type === "human" ? `${row.people} people` : row.agent;
+    const percent = value => `${clamp(value) * 100}%`;
+
+    // An AI system's latency is its model's response time, the mean seconds from a request to the model to its complete
+    // response, on a game its trial's mean and overall the mean of its games' (harbor/latency_rows.py). It shows with two
+    // decimals under a second, one under 10 s and none from there, such as 0.22 s, 2.0 s or 14 s. The people have none.
+    const latency = row => row.type !== "human" && row.type !== "script";
+    const seconds = value => value == null ? "–" : `${value >= 9.95 ? Math.round(value) : value.toFixed(value >= 0.995 ? 1 : 2)} s`;
+
+    // The tip under a row: over its bar, together, or anywhere else on the row, only what the row does not show, its cost
+    // and latency, each if it is known, and over its bar, apart, the game under the pointer, the row's performance on it,
+    // each of its plays and its latency, if it is known. Clicked, a game's column pins its tip open in its place, as it is but with Play game,
+    // which plays it in a window here, and a link to each play's trace on the Hub, or for the human panel, each person's
+    // recording, each with its performance, in place of its hint, until a click anywhere else or Escape.
+    function describe(row, game, hint) {
+      const result = game && row.games[game.name];
+      const facts = game
+        ? [["Performance", result ? gameDecimals(result.performance) : "Not played"],
+           ...(result?.plays ? [["Plays", result.plays.map(play => gameDecimals(play.performance)).join(", ")]] : []),
+           ...(latency(row) && result?.latency != null ? [["Latency", seconds(result.latency)]] : []),
+           ...(row.type === "human" && result ? [["People", result.people]] : [])]
+        : [...(row.cost ? [["Cost", row.cost]] : []), ...(latency(row) && row.latency != null ? [["Latency", seconds(row.latency)]] : [])];
+      const dl = make("dl");
+      for (const [term, value] of facts) dl.append(make("dt", "", term), make("dd", "", value));
+      tip.replaceChildren(...(game ? [make("b", "", game.title)] : []), ...(facts.length ? [dl] : []), ...(hint ? [make("p", "hint", hint)] : []));
+    }
+    function gameTip(row, game) {
+      const actions = make("div", "actions"), play = make("a", "", "Play game");
+      play.href = `games/${encodeURIComponent(game.name)}/`;
+      play.addEventListener("click", event => { if (opens(event, game.name, game.title, play)) unpin(); });
+      actions.append(play);
+      (row.tries[game.name] ?? []).forEach((attempt, k) => {
+        if (!attempt.link) return;
+        const see = make("a", "", `See ${row.type === "human" ? "person" : "trial"} ${k + 1}`);
+        see.href = attempt.link;
+        see.append(make("span", "", decimals(attempt.performance)));
+        actions.append(see);
+      });
+      describe(row, game, "Click to play it or see its trials");
+      tip.append(actions);
+    }
+    // Under the row, from the start of its bar, or centred under the column it is about.
+    function place(item, left, centred) {
+      tip.hidden = false;
+      const box = chartEl.getBoundingClientRect(), x = (centred ? left - tip.offsetWidth / 2 : left) - box.left;
+      tip.style.left = `${Math.max(0, Math.min(x, box.width - tip.offsetWidth))}px`;
+      tip.style.top = `${item.getBoundingClientRect().bottom - box.top + 4}px`;
+    }
+    let pinned = null, shown = null;
+    function unpin() {
+      pinned = shown = null;
+      tip.hidden = true;
+      tip.classList.remove("pinned");
+    }
+    document.addEventListener("click", event => { if (pinned && !tip.contains(event.target)) unpin(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && pinned) unpin(); });
+    addEventListener("resize", unpin);
+
+    // A row's lane: its bar and the line of its interval, and the bar's pieces. The bar is the mean of the row's games, so
+    // it is made of them, each game's share of it, its performance over the number of games, laid end to end in the
+    // games' order. Apart, each share goes to its game's own column, and together again, back into the bar. Going in
+    // order, no share crosses another, as each starts no further right than its column.
+    function lane(element, row) {
+      element.style.setProperty("--n", n);
+      const bar = make("i", "bar"), extras = make("span", "extras");
+      // A score above 0, however small, shows as a sliver, so it is not taken for 0.
+      bar.style.width = row.performance > 0 ? `max(2px, ${percent(row.performance)})` : "0";
+      const [low, high] = row.interval ?? [0, 0];
+      if (high > low) {
+        const ci = make("i", "ci");
+        ci.style.left = percent(low);
+        ci.style.width = `${(high - low) * 100}%`;
+        extras.append(ci);
+      }
+      let start = 0;
+      const cells = [], pieces = [];
+      games.forEach((game, i) => {
+        const result = row.games[game.name], score = clamp(result?.performance ?? 0);
+        const plays = (row.tries[game.name] ?? []).map(play => play.performance), top = Math.max(score, ...plays.map(clamp));
+        const cell = make("i", result ? "cell" : "cell missing"), piece = make("i", "piece");
+        cell.style.setProperty("--i", i);
+        for (const [name, value] of [["--i", i], ["--start", start], ["--score", score], ["--top", top]]) piece.style.setProperty(name, value);
+        if (plays.length > 1 && top > 0) piece.style.setProperty("--fill", graduated(plays, top));
+        start += score / n;
+        cells.push(cell);
+        pieces.push(piece);
+      });
+      element.append(...cells, bar, ...pieces, extras);
+      element.tabIndex = 0;
+      element.setAttribute("role", "button");
+      element.setAttribute("aria-expanded", "false");
+      element.setAttribute("aria-label", `${label(row)}'s performance on each game`);
+    }
+    // Apart, or together again. While it goes back together, the pieces stay in sight until they are back in the bar,
+    // which then shows in their place.
+    function split(element) {
+      const open = !element.classList.contains("open");
+      clearTimeout(element.closing);
+      element.classList.toggle("open", open);
+      element.classList.toggle("closing", !open);
+      element.setAttribute("aria-expanded", String(open));
+      if (!open) element.closing = setTimeout(() => element.classList.remove("closing"), 900);
+    }
+
+    const items = rows.map((row, r) => {
+      const item = make("div", "row");
+      item.style.setProperty("--swatch", swatch(row));
+      const who = make(row.type === "human" ? "a" : "span", "who");
+      if (row.type === "human") who.href = row.trials;
+      else who.tabIndex = 0;  // focused, it shows the row's tip, as pointing at it does
+      who.append(make("b", "", label(row)));
+      who.title = row.model || label(row);
+      who.setAttribute("aria-label", `${row.rank == null ? "" : `${row.rank}. `}${label(row)}, ${detail(row)}: ${decimals(row.performance)}` + (row.type === "human" ? ". Each person's scores" : ""));
+      const track = make("span", "track parts");
+      lane(track, row);
+      item.append(make("span", "rank", row.rank), who, make("span", "harness", row.type === "human" ? "" : row.agent), track, make("span", "value", decimals(row.performance)));
+
+      const column = i => {
+        const box = track.getBoundingClientRect();
+        return box.left + (i + 0.5) * box.width / n;
+      };
+      const under = event => {
+        const box = track.getBoundingClientRect();
+        return Math.max(0, Math.min(n - 1, Math.floor((event.clientX - box.left) / box.width * n)));
+      };
+      const apart = () => track.classList.contains("open");
+      const showRow = () => {
+        if (pinned || shown === `${r}`) return;
+        shown = `${r}`;
+        describe(row, null, apart() ? "Click to put the bar back together" : "Click for each game");
+        place(item, track.getBoundingClientRect().left, false);
+      };
+      const showGame = i => {
+        if (pinned || shown === `${r}:${i}`) return;
+        shown = `${r}:${i}`;
+        gameTip(row, games[i]);
+        place(item, column(i), true);
+      };
+      const leave = () => {
+        if (pinned) return;
+        shown = null;
+        tip.hidden = true;
+      };
+      item.addEventListener("pointermove", event => {
+        if (event.pointerType !== "mouse") return;
+        if (apart() && track.contains(event.target)) showGame(under(event));
+        else showRow();
+      });
+      item.addEventListener("pointerleave", leave);
+      who.addEventListener("focus", showRow);
+      who.addEventListener("blur", leave);
+      // A click on a column of the bar apart pins its tip, or unpins it if it is that column's, and a click anywhere else
+      // on the row, but for a link, such as the human panel's name, takes the bar apart or puts it back together.
+      item.addEventListener("click", event => {
+        if (event.target.closest("a")) return;
+        if (apart() && track.contains(event.target)) {
+          const i = under(event), again = pinned === `${r}:${i}`;
+          event.stopPropagation();
+          unpin();
+          if (again) return;
+          gameTip(row, games[i]);
+          tip.classList.add("pinned");
+          place(item, column(i), true);
+          pinned = shown = `${r}:${i}`;
+          return;
+        }
+        unpin();
+        split(track);
+      });
+      track.addEventListener("keydown", event => {
+        if (event.key !== "Enter" && event.key !== " ") return;
+        event.preventDefault();
+        unpin();
+        split(track);
+      });
+      return item;
+    });
+
+    chartEl.replaceChildren(...items, tip);
+    const toggle = $("toggle"), best = bestOfEachMaker(rows);
+    let all = false;
+    const update = () => {
+      unpin();
+      let count = 0;
+      items.forEach((item, i) => {
+        item.hidden = !all && !best.has(rows[i]);
+        if (!item.hidden) item.style.setProperty("--row", count++);
+      });
+      toggleLabel(toggle, all);
+    };
+    if (best.size < items.length) {
+      toggle.style.visibility = "";
+      toggle.addEventListener("click", () => { all = !all; update(); });
+    }
+    update();
+  }
+
+  // The table of every game, once #every-game here, is now leaderboard/, so the old address goes there.
+  if (location.hash === "#every-game") location.replace(`leaderboard/${location.search}`);
+
+  // ---------- the games, a tile for each that plays it here ----------
+  // Its thumbnail alone, a frame from the middle of the oracle's game (games/thumbnails.py), with its name for screen readers.
+  function gameGrid(names, infos) {
+    const grid = $("game-grid");
+    names.forEach((name, i) => {
+      const title = infos[i].title || name, a = make("a", "tile"), img = make("img");
+      a.href = `games/${encodeURIComponent(name)}/`;
+      img.src = `games/${encodeURIComponent(name)}/thumbnail.webp`;
+      img.alt = title;
+      img.loading = "lazy";
+      img.width = img.height = 384;
+      a.append(img);
+      a.addEventListener("click", event => opens(event, name, title, a));
+      grid.append(a);
+    });
+  }
+
+  // ---------- a game, played in a window on this page ----------
+  // A game's tile, or Play game on the ranking, opens the game in a window here, its own page in a frame, rather than
+  // going to that page. When a game is over, the player in the frame says so (games/player.js), and beside the game the
+  // window shows how the human panel and each AI system did on it, the best first, as Show AI performance there does
+  // at any time. Closing the window stops a game
+  // still playing, as leaving its page does, but one that is over stays, hidden, until the player has saved it.
+  let scoreRows = [], current = null;
+  const playWindow = $("play");
+  // A plain click opens the game here, and one with a modifier key, for a new tab or window, follows the link as usual.
+  function opens(event, name, title, link) {
+    if (event.button || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return false;
+    event.preventDefault();
+    openGame(name, title, link.href);
+    return true;
+  }
+  function openGame(name, title, href) {
+    closeGame();
+    const frame = make("iframe");
+    frame.title = title;
+    frame.src = href;
+    frame.addEventListener("load", () => frame.contentWindow.focus());
+    $("play-game").append(frame);
+    current = { frame, name };
+    $("play-title").textContent = title;
+    $("play-scores").replaceChildren();
+    $("play-scores").hidden = true;
+    $("play-show").hidden = false;
+    if (!playWindow.open) playWindow.showModal();
+  }
+  function closeGame() {
+    if (!current) return;
+    const { frame } = current;
+    current = null;
+    let saving = null;
+    try { saving = frame.contentWindow.savingGame; } catch (_) {}
+    if (saving) {
+      frame.hidden = true;
+      saving.finally(() => frame.remove());
+    } else frame.remove();
+  }
+  playWindow.addEventListener("close", closeGame);
+  $("play-close").addEventListener("click", () => playWindow.close());
+  // How the human panel and each AI system did on the game in the window, the best first, in place of the button that
+  // shows it before the game is over.
+  // With the person's own performance, once their game is over, it is a row of its own in its place, below every entry
+  // it ties.
+  function showScores(name, yours = null) {
+    const list = $("play-scores");
+    const rows = scoreRows.filter(row => row.games[name]?.performance != null)
+      .sort((a, b) => b.games[name].performance - a.games[name].performance);
+    const items = rows.map(row => {
+      const result = row.games[name], value = result.performance, li = make("li");
+      const line = make("div", "score"), who = make("span"), bar = make("span", "bar"), fill = make("i");
+      li.style.setProperty("--swatch", swatch(row));
+      who.append(make("b", "", row.type === "human" ? "Human panel" : shortModel(row.model) || row.agent),
+        make("small", "", row.type === "human" ? `${row.games[name].people} people` : row.agent));
+      who.title = row.model || "Human panel";
+      // A score above 0, however small, shows as a sliver, as on the ranking.
+      fill.style.width = value > 0 ? `max(2px, ${Math.min(1, value) * 100}%)` : "0";
+      bar.append(fill);
+      line.append(who, bar, make("span", "value", gameDecimals(value)));
+      li.append(line);
+      return li;
+    });
+    if (typeof yours === "number") {
+      const li = make("li", "you"), line = make("div", "score"), who = make("span"), bar = make("span", "bar"), fill = make("i");
+      li.style.setProperty("--swatch", "var(--accent)");
+      who.append(make("b", "", "Your performance"));
+      fill.style.width = yours > 0 ? `max(2px, ${Math.min(1, yours) * 100}%)` : "0";
+      bar.append(fill);
+      line.append(who, bar, make("span", "value", gameDecimals(yours)));
+      li.append(line);
+      items.splice(rows.filter(row => row.games[name].performance >= yours).length, 0, li);
+    }
+    list.replaceChildren(...items);
+    list.hidden = !items.length;
+    $("play-show").hidden = true;
+    list.querySelector(".you")?.scrollIntoView({ block: "nearest" });
+  }
+  // The button gives the keys back to the game, so Enter still starts it.
+  $("play-show").addEventListener("click", () => {
+    if (!current) return;
+    showScores(current.name);
+    current.frame.contentWindow.focus();
+  });
+  addEventListener("message", event => {
+    if (event.origin !== location.origin || event.data?.type !== "game-over" || event.source !== current?.frame.contentWindow) return;
+    showScores(current.name, event.data.performance);
+  });
+
+  // ---------- replays: a game's, together, from their start, and again ----------
+  // Each replay is a WebP that plays once and stays on its last frame (framework/replay.py), data-seconds long. A game's
+  // replays start together when they come into view, so they are seen from the start, and when the game is chosen at
+  // the top right. A shorter one stays on its last frame while the others play, and a second after the
+  // longest ends, all of them start again. An image only starts again as a new image, so each start gives each its file
+  // anew, as an object URL. Under a model's replay is the latest thing it output, which changes when the replay reaches
+  // the frame the next came out at (replays/website/*.outputs.json), and under one whose player keeps no outputs, Skydive's or a
+  // person's, the latest action, from its recording's own actions (replays/website/*.actions.jsonl), as it comes.
+  const replayGames = [...document.querySelectorAll(".replays")].map(grid => ({
+    grid, files: null,
+    replays: [...grid.querySelectorAll(".replay")].map(figure => ({
+      img: figure.querySelector("img"), console: figure.querySelector(".console"), outputs: figure.dataset.outputs, actions: figure.dataset.actions,
+      seconds: Number(figure.dataset.seconds) || 0,
+    })),
+  }));
+  const LAST_FRAME_HOLD = 1;  // seconds the last frames stay before they all start again
+  // An action as a line of text, as a game's page among the recordings says it (recordings/index.html): press ▲, click left at 340, 210.
+  const ARROWS = { ArrowLeft: "◀", ArrowRight: "▶", ArrowUp: "▲", ArrowDown: "▼", " ": "Space" };
+  const actionText = a => {
+    const keys = (verb, list) => list?.length ? [`${verb} ${list.map(k => ARROWS[k] || k).join(" ")}`] : [];
+    const at = a.mouse ? ` at ${a.mouse.join(", ")}` : "", clicked = a.mouse_down?.length || a.mouse_up?.length;
+    return [...keys("press", a.keys_down), ...keys("release", a.keys_up),
+      ...(a.mouse_down?.length ? [`click ${a.mouse_down.join(", ")}${at}`] : []), ...(a.mouse_up?.length ? [`let go ${a.mouse_up.join(", ")}${at}`] : []),
+      ...(a.mouse && !clicked ? [`move to ${a.mouse.join(", ")}`] : [])].join(", ");
+  };
+  const actionsOf = async url => {
+    const text = await fetch(url).then(r => r.ok ? r.text() : "").catch(() => "");
+    return text.split("\n").filter(Boolean).map(JSON.parse).map(({ frame, action }) => ({ frame, text: actionText(action) }));
+  };
+  let run = 0, shownGame = replayGames[0];
+  const show = (replay, output) => {
+    const code = replay.console.querySelector("code");
+    replay.console.querySelector("time").textContent = output ? `${(output.frame / 24).toFixed(1)} s` : "";
+    code.textContent = output ? output.text : "";
+  };
+  // A click, or Enter or Space, opens a box to the whole of its output, and closes it again.
+  for (const box of document.querySelectorAll(".replay .console")) {
+    const toggle = () => box.setAttribute("aria-expanded", String(box.getAttribute("aria-expanded") !== "true"));
+    box.addEventListener("click", toggle);
+    box.addEventListener("keydown", event => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      event.preventDefault();
+      toggle();
+    });
+  }
+  async function playReplays() {
+    const game = shownGame, mine = ++run;
+    game.files ??= await Promise.all(game.replays.map(async replay => ({
+      blob: await fetch(replay.img.getAttribute("src")).then(r => r.blob()),
+      outputs: replay.outputs ? await json(replay.outputs) || [] : replay.actions ? await actionsOf(replay.actions) : [],
+    })));
+    if (mine !== run) return;  // another game took over while the files came
+    const started = performance.now(), shown = game.replays.map(() => 0);
+    game.replays.forEach((replay, i) => {
+      if (replay.img.src.startsWith("blob:")) URL.revokeObjectURL(replay.img.src);
+      replay.img.src = URL.createObjectURL(game.files[i].blob);
+      if (replay.console) show(replay, null);
+    });
+    // Again, unless another game started meanwhile.
+    const longest = Math.max(...game.replays.map(replay => replay.seconds));
+    if (longest) setTimeout(() => { if (mine === run) playReplays(); }, (longest + LAST_FRAME_HOLD) * 1000);
+    (function tick() {
+      if (mine !== run) return;
+      const frame = (performance.now() - started) / 1000 * 24;
+      let more = false;
+      game.replays.forEach((replay, i) => {
+        const list = game.files[i].outputs;
+        let latest = null;
+        while (shown[i] < list.length && list[shown[i]].frame <= frame) latest = list[shown[i]++];
+        if (latest) show(replay, latest);
+        more ||= shown[i] < list.length;
+      });
+      if (more) requestAnimationFrame(tick);
+    })();
+  }
+  // They start once the top of the replays is 30% of the window above its bottom, however tall the replays are, as on a
+  // phone, where they stand one above another.
+  new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    playReplays();
+  }, { rootMargin: "0px 0px -30% 0px" }).observe($("replay-grid"));
+  // The game at the top right: its replays show, and start from the start.
+  const replayTabs = [...document.querySelectorAll('[role="tab"][aria-controls^="replays-"]')];
+  replayTabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => {
+      for (const each of replayTabs) {
+        each.setAttribute("aria-selected", String(each === tab));
+        each.tabIndex = each === tab ? 0 : -1;
+        $(each.getAttribute("aria-controls")).hidden = each !== tab;
+      }
+      shownGame = replayGames.find(game => game.grid.id === tab.getAttribute("aria-controls"));
+      playReplays();
+    });
+    tab.addEventListener("keydown", event => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[event.key];
+      if (!step) return;
+      const next = replayTabs[(i + step + replayTabs.length) % replayTabs.length];
+      next.click();
+      next.focus();
+    });
+  });
+
+  // A link to a section, as every page's bar has, lands on it again once the ranking and the games are in, since the
+  // browser goes to it before they are and they push what is below them down; unless the visitor has moved meanwhile.
+  let moved = false;
+  for (const type of ["wheel", "touchmove", "keydown", "mousedown"]) addEventListener(type, () => { moved = true; }, { once: true, passive: true });
+  const landed = () => {
+    const target = location.hash.length > 1 && document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (target && !moved) target.scrollIntoView();
+  };
+
+  (async () => {
+    const [board, humans, list] = await Promise.all([json("leaderboard/rows.json"), json("leaderboard/humans/rows.json"), json("games/index.json")]);
+    const names = list?.games ?? [];
+    const infos = await Promise.all(names.map(name => json(`games/${encodeURIComponent(name)}/game.json`).then(info => info || {})));
+    if (board) {
+      const rows = ordered([...(SUMMARY ? bestPerAgent(board.rows) : board.rows), humanRow(humans)]);
+      const ranked = spread(rows.filter(row => row.rank != null || row.type === "human"), humans?.rows ?? []);
+      scoreRows = ranked;
+      chart(ranked, board.games);
+    } else {
+      $("chart-status").textContent = "Could not read the leaderboard.";
+      $("chart-status").hidden = false;
+    }
+    gameGrid(names, infos);
+    landed();
+  })();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,13 @@
+.claude/settings.local.json
+.venv/
+__pycache__/
+# Recordings and the LLM solvers' conversations stay local: shared results live on the Harbor Hub.
+solvers/*/recordings/
+# Harbor tasks and job results are generated (see harbor/README.md).
+/tasks/
+/jobs/
+# Wrangler's cache of the Cloudflare account, which it writes where it runs, as at the repo's root when the logging
+# endpoint was deployed from there with it, before cf (deploy/README.md).
+.wrangler/
+# The slides' GIFs, which replays/assets/slides.py makes from their recordings (replays/assets/README.md).
+/replays/assets/*.gif

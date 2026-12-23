@@ -1,0 +1,6 @@
+# This solver's Harbor job, gpt-6-luna, the only model the Decisions API takes: harbor run -c solvers/openai-decisions/job.yaml
+agents:
+- {import_path: "solvers.openai-decisions.agent:Agent", model_name: gpt-6-luna}
+datasets:
+- path: tasks
+n_concurrent_trials: 2  # the games run in real time, so a laptop runs few at once

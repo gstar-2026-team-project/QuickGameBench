@@ -1,0 +1,35 @@
+{
+  "title": "Paddle Bounce",
+  "brief": "Bounce the ball 5 times in a row.\n[◀] [▶] [▲] [▼] or the mouse moves the paddle.",
+  "description_not_for_agent_use": "Paddle Bounce: hold a table tennis racket under a spinning ball, seen from straight above, so it bounces off the racket 5 times in a row within 45 seconds.",
+  "controls_not_for_agent_use": "The pointer holds the racket by its handle, or the arrow keys move it, and it follows with a lag; the ball bounces each time it comes down on the blade, to 77% of the height it fell from, and its spin curves its flight to a new spot.",
+  "score_not_for_agent_use": "The most bounces in a row, up to 5, the goal; a ball that comes down beside the racket starts the count again.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": false,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_bounce",
+      "description": "The ball bounced off the paddle."
+    },
+    {
+      "id": "two_in_a_row",
+      "description": "The ball bounced twice in a row."
+    },
+    {
+      "id": "three_in_a_row",
+      "description": "The ball bounced 3 times in a row."
+    },
+    {
+      "id": "four_in_a_row",
+      "description": "The ball bounced 4 times in a row."
+    },
+    {
+      "id": "five_in_a_row",
+      "description": "The ball bounced 5 times in a row: the goal."
+    }
+  ]
+}

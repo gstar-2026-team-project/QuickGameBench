@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickGameBench human gameplay</title>
+<meta name="description" content="The human panel's run of each realtime game, picked for each person, and the mean of those">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea2ff'/%3E%3Cpath d='M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z' fill='%2312141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../../games/site-bar.css">
+<link rel="stylesheet" href="../leaderboard.css">
+<script src="../table.js"></script>
+<script src="../../games/username.js"></script>
+</head>
+<body>
+<header class="top" data-current="leaderboard"></header>
+<script src="../../games/site-bar.js"></script>
+<div class="head wrap">
+  <h1>Human Gameplay</h1>
+  <p>The human panel's run of each game.</p>
+  <p id="status" class="error" hidden></p>
+</div>
+<div class="scroller wrap"><table><thead></thead><tbody></tbody></table></div>
+<script>
+// The rows are rows.json, which rows.py writes from the panel's runs, picked by hand in runs.json and kept by the
+// logging endpoint in Cloudflare R2: each person's run of each game, linked to its recording on the site.
+
+async function load() {
+  const status = document.getElementById("status");
+  try {
+    const response = await fetch("rows.json");
+    if (!response.ok) throw new Error(`the server answered ${response.status}`);
+    const { games, average, rows } = await response.json();
+
+    const head = document.createElement("tr");
+    head.append(
+      cell("th", "#", "rank"),
+      cell("th", "Player", "name", "The participant of the panel"),
+      cell("th", "Performance", "mean total last", "The mean of the person's performance on each game they have a run of, from 0.0 to 1.0, which the rows are ranked by"),
+      // A line splits the totals from the games.
+      ...games.map((game, index) => gameHead(game, index ? "number game" : "number split game", `The performance of the person's run of ${game.title}, from 0.0 to 1.0 by the game's own rule, linked to its recording. The heading opens the game.`)),
+    );
+    document.querySelector("thead").append(head);
+    document.querySelector("table").style.setProperty("--game-chars", Math.max(...games.map(game => twoLineChars(game.title))));
+
+    // At the top, the average: on each game, the mean of everyone's run, and the mean of those, unranked.
+    if (average) {
+      const tr = document.createElement("tr");
+      tr.append(cell("td", "", "rank"), cell("td", "Average", "name"), scored(valueCell(decimals(average.performance), "mean ranked total last"), average.performance));
+      games.forEach((game, index) => {
+        const mean = average.games[game.name];
+        const className = index ? "number game" : "number split game";
+        tr.append(mean ? scored(cell("td", gameDecimals(mean.performance), className, `The mean of ${mean.people} ${mean.people === 1 ? "person's" : "people's"} best`), mean.performance) : valueCell(null, className));
+      });
+      document.querySelector("tbody").append(tr);
+    }
+
+    for (const row of rows) {
+      const tr = document.createElement("tr");
+      // A person with no name is their browser's id, which is muted, as no one chose it.
+      tr.append(cell("td", row.rank, "rank"), cell("td", row.player, row.browser ? "name address" : "name"), scored(valueCell(decimals(row.performance), "mean ranked total last"), row.performance));
+      games.forEach((game, index) => {
+        const best = row.games[game.name];
+        const className = index ? "number game" : "number split game";
+        tr.append(best ? scored(linkCell(gameDecimals(best.performance), best.recording, className), best.performance) : valueCell(null, className));
+      });
+      document.querySelector("tbody").append(tr);
+    }
+
+    // The rank, the player and the performance stay in place.
+    stick(head, 3);
+  } catch (error) {
+    status.hidden = false;
+    status.textContent = `Could not read the leaderboard: ${error.message}.`;
+  }
+}
+
+load();
+</script>
+</body>
+</html>

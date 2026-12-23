@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickGameBench exam</title>
+<meta name="description" content="Every game, one after another in an order of its own for each name, played under that name">
+<link rel="canonical" href="https://quickgamebench.com/exam/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="QuickGameBench">
+<meta property="og:title" content="QuickGameBench exam">
+<meta property="og:description" content="Every game, one after another in an order of its own for each name, played under that name">
+<meta property="og:url" content="https://quickgamebench.com/exam/">
+<!-- Made by preview/card.py. -->
+<meta property="og:image" content="https://quickgamebench.com/preview/exam.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="The exam's entrance page: you will play the 20 games in sequence, with a box for your name and a Start button">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://quickgamebench.com/preview/exam.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea2ff'/%3E%3Cpath d='M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z' fill='%2312141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../games/site-bar.css">
+<link rel="stylesheet" href="../leaderboard/leaderboard.css">
+<style>
+  /* The name to play under, then each game in turn, filling the window below a line that says which game it is. */
+  .head form { display: flex; flex-wrap: wrap; gap: 8px; max-width: 480px; margin: 8px 0 0; }
+  .head label { flex: 1 0 100%; color: var(--muted); font-size: 14px; }
+  .head input { flex: 1 1 220px; padding: 10px 12px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); color: var(--fg); font: 16px var(--sans); }
+  .head input:focus { outline: none; border-color: var(--accent); }
+  .head button { padding: 10px 20px; border: 0; border-radius: 6px; background: var(--accent); color: #12141c; font: 600 15px var(--sans); cursor: pointer; }
+  .head button:hover { filter: brightness(1.1); }
+  .head p.rule { color: var(--fg); font-weight: 600; }
+  /* While the exam is taken, the game has the window, without the bar along the top. */
+  body.taking { padding-bottom: 12px; }
+  body.taking .top { display: none; }
+  .sitting { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; padding-top: 12px; font-family: var(--sans); }
+  .sitting p { margin: 0 0 10px; color: var(--muted); font-size: 14px; }
+  .sitting b { color: var(--fg); }
+  .game { --size: min(768px, calc(100vh - 64px), calc(100dvh - 64px), calc(100vw - 32px)); width: var(--size); height: var(--size); background: #000; }
+  .game iframe { display: block; width: 100%; height: 100%; border: 0; }
+  /* When the exam is over, its games, in the table of the recordings' list. */
+  #scores tbody tr { cursor: pointer; } #scores tbody tr:hover td { background: var(--head); }
+  #scores td.left { color: var(--muted); }
+  /* Its address, which anyone may open to see them, copied by a button in the line that says so. */
+  .head button.link { padding: 0; background: none; color: var(--accent); font: inherit; }
+  .head button.link:hover { filter: none; text-decoration: underline; }
+</style>
+<script src="../leaderboard/table.js"></script>
+<script src="../games/username.js"></script>
+</head>
+<body>
+<header class="top" data-links=""></header>
+<script src="../games/site-bar.js"></script>
+<div class="head wrap" id="start" hidden>
+  <h1>Exam</h1>
+  <p id="about">You will play the 20 games in sequence.</p>
+  <p class="rule">Do NOT reload the page at any point in time.</p>
+  <form id="name-form">
+    <label for="name">Enter your name to begin.</label>
+    <input id="name" name="name" maxlength="32" autocomplete="off" spellcheck="false" required>
+    <button type="submit">Start</button>
+  </form>
+</div>
+<div class="sitting" id="sitting" hidden>
+  <p id="progress"></p>
+  <div class="game" id="game"></div>
+</div>
+<div class="head wrap" id="done" hidden>
+  <h1>Exam complete</h1>
+  <p id="summary"></p>
+  <p id="scores-status"></p>
+  <p id="share" hidden>Anyone with this page's address can see these scores. <button type="button" class="link" id="copy">Copy link</button></p>
+</div>
+<div class="scroller wrap" id="scores" hidden><table><thead><tr><th>When</th><th>Game</th><th>Username</th><th class="number">Score</th><th class="number">Performance</th><th class="number">Length</th></tr></thead><tbody></tbody></table></div>
+<script>
+// The exam: a player, for now the agent Skydive, enters a name, then plays every game, one after another, in an order
+// shuffled by the name, the same for the same name every time. Each game is the game's own page in a frame, as in the homepage's game window, with the name as
+// ?username= and the sitting's id as ?exam=, which the player sends with the game (games/player.js), so the game is
+// recorded under the name. When a game is over, its end screen stays, with
+// the link to its recording, until a click on it, or Enter, asks for the next game (games/player.js), which then opens
+// on its start screen, while the finished game's frame stays, hidden, until its game is saved. Nothing here shows how a
+// game went: no performance, and no AI system's.
+(() => {
+  "use strict";
+  const $ = id => document.getElementById(id);
+  const params = new URLSearchParams(location.search);
+
+  // The games, in alphabetical order of their titles, which a sitting shuffles by its name.
+  const games = (async () => {
+    const { games } = await (await fetch("../games/index.json")).json();
+    const titles = await Promise.all(games.map(name =>
+      fetch(`../games/${encodeURIComponent(name)}/game.json`).then(r => r.json()).then(info => info.title || name, () => name)));
+    return games.map((name, i) => ({ name, title: titles[i] })).sort((a, b) => a.title.localeCompare(b.title, "en"));
+  })();
+
+  // A sitting is kept in the page's address, its name, its id and the game it is on, from 0, so the page loaded again
+  // carries on with that game. Once the sitting is over, the address is its end's, ?results=<sitting>, which opens it for
+  // anyone, as the logging endpoint lists a sitting's games to whoever brings its id. playedHere is whether a game was
+  // played on this page, as against its end opened from its address.
+  let sitting = null, current = null, playedHere = false;
+  // The games shuffled by the name, the same way every time and in every browser: the name's UTF-8 bytes hashed with
+  // FNV-1a seed mulberry32, the generator the games use for their own randomness, which a Fisher-Yates shuffle draws on.
+  function shuffled(list, name) {
+    let seed = 0x811c9dc5;
+    for (const byte of new TextEncoder().encode(name)) seed = Math.imul(seed ^ byte, 0x01000193) >>> 0;
+    const random = () => {
+      seed = (seed + 0x6d2b79f5) >>> 0;
+      let t = Math.imul(seed ^ (seed >>> 15), seed | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    const order = [...list];
+    for (let i = order.length - 1; i > 0; i--) {
+      const j = Math.floor(random() * (i + 1));
+      [order[i], order[j]] = [order[j], order[i]];
+    }
+    return order;
+  }
+
+  function take(name, id, at) {
+    sitting = { name, id };
+    document.body.classList.add("taking");
+    $("start").hidden = true;
+    $("sitting").hidden = false;
+    games.then(list => play(shuffled(list, name), Math.max(0, Math.min(list.length, Math.floor(at) || 0))));
+  }
+
+  // The game the page carries on with if it is loaded again, which is not allowed: the one after the game being played,
+  // so a reload never plays a game again, and a game a reload cut short stays as it was.
+  const at = n => history.replaceState(null, "", `?${new URLSearchParams({ username: sitting.name, exam: sitting.id, game: n, ...(params.get("log") ? { log: params.get("log") } : {}) })}`);
+
+  function play(list, n) {
+    at(n + 1);
+    if (current) leave(current.frame);
+    current = null;
+    if (n >= list.length) {
+      ended(sitting.id, list.length);
+      return;
+    }
+    const game = list[n], title = document.createElement("b");
+    title.textContent = game.title;
+    $("progress").replaceChildren(`Game ${n + 1} of ${list.length}: `, title, ` · playing as ${sitting.name}`);
+    const frame = document.createElement("iframe");
+    frame.title = game.title;
+    // ?log=<url> or ?log=off, as the player takes it, goes to every game too.
+    const log = params.get("log") ? { log: params.get("log") } : {};
+    const last = n === list.length - 1 ? { last: 1 } : {};
+    frame.src = `../games/${encodeURIComponent(game.name)}/?${new URLSearchParams({ username: sitting.name, exam: sitting.id, ...last, ...log })}`;
+    frame.addEventListener("load", () => frame.contentWindow.focus());
+    $("game").append(frame);
+    current = { frame, list, n };
+    playedHere = true;
+  }
+
+  // The end of a sitting, at an address of its own, ?results=<sitting>, which opens it again in any browser. Whoever has
+  // just played it is told so, and anyone else who played it, once its games are listed.
+  function ended(id, count) {
+    document.body.classList.remove("taking");
+    $("sitting").hidden = true;
+    $("done").hidden = false;
+    history.replaceState(null, "", `?${new URLSearchParams({ results: id, ...(params.get("log") ? { log: params.get("log") } : {}) })}`);
+    if (playedHere) $("summary").textContent = `You have played all ${count} games.`;
+    scores(id, count);
+  }
+
+  // When the exam is over, its games as the logging endpoint lists them, https://recordings.quickgamebench.com/games, in
+  // the order played, each row opening its recording on the site's page of recordings, ../recordings/. The endpoint
+  // lists a sitting's games, and gives their recordings, to anyone who brings its id, so they show in any browser. It lists
+  // a game a moment after its save is answered, so just after the last game the list is asked for again, for up to 20
+  // seconds, until every game of the sitting is in it. Opened later, from its address, it is asked for once, as the
+  // sitting's games are listed by then, and a sitting with fewer would otherwise wait out the 20 seconds.
+  async function scores(id, count) {
+    if (params.get("log") === "off") return;
+    // The endpoint the games went to, as the player takes ?log=: a local one, on localhost or 127.0.0.1, and no other.
+    const local = (() => { try { return ["localhost", "127.0.0.1"].includes(new URL(params.get("log")).hostname); } catch (_) { return false; } })();
+    const base = (local ? params.get("log") : "https://recordings.quickgamebench.com").replace(/\/?$/, "");
+    $("scores-status").textContent = "Loading the scores…";
+    const ofSitting = `?exam=${encodeURIComponent(id)}`, tries = playedHere ? 10 : 1;
+    let mine = [];
+    for (let tried = 1; ; tried++) {
+      const listed = await fetch(`${base}/games${ofSitting}`, { cache: "no-store" }).then(r => r.ok ? r.json() : []).catch(() => []);
+      mine = listed.filter(game => game.exam === id);
+      if (mine.length >= count || tried >= tries) break;
+      await new Promise(ok => setTimeout(ok, 2000));
+    }
+    if (!mine.length) { $("scores-status").textContent = "The scores could not be loaded."; return; }
+    if (!playedHere) {
+      const who = mine.find(game => game.username)?.username || "The player";
+      $("summary").textContent = `${who} played ${mine.length < count ? `${mine.length} of the ${count}` : `all ${count}`} games.`;
+    }
+    $("scores-status").hidden = true;
+    $("share").hidden = false;
+    const scoreText = s => typeof s === "number" && !Number.isInteger(s) ? String(Number(s.toFixed(2))) : String(s ?? "");
+    const rows = mine.sort((a, b) => (a.received || 0) - (b.received || 0)).map(game => {
+      const tr = document.createElement("tr"), when = new Date((game.received || 0) * 1000);
+      const title = game.game.replace(/[a-z]+/g, word => word[0].toUpperCase() + word.slice(1));
+      const performance = game.left ? cell("td", "left early", "number left")
+        : typeof game.performance === "number" ? scored(cell("td", gameDecimals(game.performance), "number"), game.performance) : valueCell(null, "number");
+      tr.append(cell("td", when.toLocaleString([], { dateStyle: "medium", timeStyle: "short" })), cell("td", title), cell("td", game.username ?? ""),
+        cell("td", scoreText(game.score), "number"), performance, cell("td", `${((game.frames || 0) / 24).toFixed(1)} s`, "number"));
+      const recording = `../recordings/?id=${encodeURIComponent(game.id)}&exam=${encodeURIComponent(id)}` + (local ? `&log=${encodeURIComponent(params.get("log"))}` : "");
+      tr.addEventListener("click", () => open(recording, "_blank"));
+      return tr;
+    });
+    document.querySelector("#scores tbody").replaceChildren(...rows);
+    $("scores").hidden = false;
+  }
+
+  // A finished game's frame stays, hidden, until its game is saved, as the homepage's game window keeps it.
+  function leave(frame) {
+    let saving = null;
+    try { saving = frame.contentWindow.savingGame; } catch (_) {}
+    if (saving) {
+      frame.hidden = true;
+      saving.finally(() => frame.remove());
+    } else frame.remove();
+  }
+
+  // The player in the frame says when its game is over, and later, when its end screen is clicked, asks for the next.
+  // Reloading or leaving the page during the exam, which is not allowed, asks first.
+  addEventListener("beforeunload", event => {
+    if (!$("sitting").hidden) { event.preventDefault(); event.returnValue = ""; }
+  });
+
+  addEventListener("message", event => {
+    if (event.origin !== location.origin || event.source !== current?.frame.contentWindow) return;
+    const { list, n } = current;
+    if (event.data?.type === "game-over") {
+      at(n + 1);  // a game over is not played again
+      const title = document.createElement("b");
+      title.textContent = list[n].title;
+      $("progress").replaceChildren(`Game ${n + 1} of ${list.length}: `, title, ` is over · playing as ${sitting.name}`);
+    }
+    if (event.data?.type === "next-game") play(list, n + 1);
+  });
+
+  games.then(list => {
+    // The page says how many in its own text, as games/test_games.py checks, so nothing moves as it loads.
+    if (list.length) $("about").textContent = `You will play the ${list.length} games in sequence.`;
+  });
+  if (params.get("results")) games.then(list => ended(params.get("results"), list.length));
+  else if (params.get("exam") && params.get("username")) take(params.get("username").trim().slice(0, 32), params.get("exam"), Number(params.get("game")));
+  else {
+    $("start").hidden = false;
+    $("name").value = (params.get("username") || "").trim().slice(0, 32);
+    $("name").focus();
+  }
+  $("copy").addEventListener("click", () => navigator.clipboard.writeText(location.href).then(() => { $("copy").textContent = "Copied"; }, () => {}));
+  $("name-form").addEventListener("submit", event => {
+    event.preventDefault();
+    const name = $("name").value.trim().slice(0, 32);
+    if (name) take(name, crypto.randomUUID(), 0);
+  });
+})();
+</script>
+</body>
+</html>

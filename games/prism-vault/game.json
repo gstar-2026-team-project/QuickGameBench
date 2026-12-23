@@ -1,0 +1,35 @@
+{
+  "title": "Prism Vault",
+  "brief": "Shoot the marked targets to open five gates.\nAim with [Left] [Right]. Press [Space] to fire.\nJump with [Up]. Duck with [Down].",
+  "description_not_for_agent_use": "A runner breaks five gates while navigating a three-lane vault.",
+  "controls_not_for_agent_use": "Use the arrows to aim, jump or duck, and Space to fire a three-shot magazine that reloads automatically.",
+  "score_not_for_agent_use": "The raw score is the number of gates opened.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": false,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "gate_1",
+      "description": "Opened gate 1."
+    },
+    {
+      "id": "gate_2",
+      "description": "Opened gate 2."
+    },
+    {
+      "id": "gate_3",
+      "description": "Opened gate 3."
+    },
+    {
+      "id": "gate_4",
+      "description": "Opened gate 4."
+    },
+    {
+      "id": "gate_5",
+      "description": "Opened gate 5."
+    }
+  ]
+}

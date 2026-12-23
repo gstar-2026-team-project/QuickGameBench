@@ -1,0 +1,35 @@
+{
+  "title": "Orchard Slash",
+  "brief": "Hold and drag through every fruit in one swipe.\nAvoid bombs. Missed waves repeat with a fresh layout.\nClear all five waves in 60 seconds.",
+  "description_not_for_agent_use": "Clear five waves in sequence, from one fruit to three fruit and a bomb, with fresh layouts on retries.",
+  "controls_not_for_agent_use": "Press to place the blade and drag through the fruit with a mouse or finger, following the whole path through release.",
+  "score_not_for_agent_use": "Each wave cleared earns one point, up to five.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "wave_one",
+      "description": "Clear the single-fruit wave."
+    },
+    {
+      "id": "wave_two",
+      "description": "Clear the pair in one swipe."
+    },
+    {
+      "id": "wave_three",
+      "description": "Clear the pair in one swipe without hitting the bomb."
+    },
+    {
+      "id": "wave_four",
+      "description": "Clear the three-fruit wave in one swipe."
+    },
+    {
+      "id": "won",
+      "description": "Clear the final three fruit in one swipe without hitting the bomb."
+    }
+  ]
+}

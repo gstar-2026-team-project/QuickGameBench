@@ -1,0 +1,71 @@
+/* The leaderboards' tables, the solvers' (index.html) and the humans' (humans/), in the player's look (games/player.css).
+   The table scrolls inside the window, with its header row and its rank and agent or player columns kept in place,
+   and on a wide window the totals as well, so only the games scroll sideways.
+   The columns are the totals, then a line, then each game. */
+:root { --bg: #12141c; --panel: #1a1d27; --head: #0e1016; --line: #2a2e3b; --fg: #e7eaef; --muted: #98a1ae; --accent: #6ea2ff; --good: #5fd38d; --partial: #f2c94c; --warn: #ff6b6b;
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+/* With ?style=light, the same page on white: darker text, links, red and green, so each still reads. */
+:root[data-style="light"] { color-scheme: light; --bg: #f4f5f7; --panel: #ffffff; --head: #eef0f3; --line: #dde1e7; --fg: #1c2029; --muted: #5f6877; --accent: #2557c7; --good: #18804a; --partial: #8a6a00; --warn: #c8322f; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+/* The page itself never moves sideways: a sideways swipe outside the table would otherwise bounce everything right. */
+html, body { margin: 0; overscroll-behavior-x: none; background: var(--bg); color: var(--fg); font: 14px/1.4 ui-monospace, Menlo, monospace; }
+body { height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 0 0 24px; }
+a { color: var(--accent); text-decoration: none; }
+/* The site's bar along the top (../games/site-bar.css), with the heading and the table below it in its column, .wrap. */
+.top { flex: none; margin-bottom: 28px; }
+/* The title, and what the table shows, said in words rather than only in the headings' tooltips. */
+.head { flex: none; font-family: var(--sans); }
+h1 { margin: 0 0 8px; font-size: 32px; line-height: 1.15; letter-spacing: -0.02em; }
+.head p { margin: 0 0 16px; max-width: 52em; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.head p.error { color: var(--warn); }
+.head code { font: 13px ui-monospace, Menlo, monospace; color: var(--fg); white-space: nowrap; }
+/* No bounce past the edges, which would shake the columns kept in place along with the rest. */
+.scroller { flex: 0 1 auto; min-height: 0; overflow: auto; overscroll-behavior: none; background: var(--panel); border-radius: 8px; }
+table { border-collapse: separate; border-spacing: 0; min-width: 100%; }
+th, td { padding: 10px 12px; white-space: nowrap; text-align: left; border-bottom: 1px solid var(--line); background: var(--panel); }
+th { position: sticky; top: 0; z-index: 2; vertical-align: bottom; background: var(--head); color: var(--muted); font-weight: 600; }
+th[title] { cursor: help; }
+/* A game's heading opens the game, and looks like the other headings until pointed at.
+   Its link covers the whole heading cell, which is sticky and so holds it, not only the title's text. */
+th a { color: inherit; }
+th a:hover { color: var(--accent); }
+th.game a::after { content: ""; position: absolute; inset: 0; }
+.rank, .name { position: sticky; z-index: 1; }
+th.rank, th.name { z-index: 3; }
+.rank { text-align: right; color: var(--muted); font-variant-numeric: tabular-nums; }
+.name { font-weight: 600; box-shadow: inset -1px 0 var(--line); }
+/* On the humans' leaderboard, a person with no name is their address, which is muted, as no one chose it. */
+.name.address { font-weight: 400; color: var(--muted); }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+/* The mean always has 3 decimals, so it lines up from the left, next to the type, under its wider heading. */
+.mean { text-align: left; font-variant-numeric: tabular-nums; }
+td.ranked { font-weight: 600; }
+/* A performance of 0.0 is red, one of 1.0 green, and any between yellow, its link included. */
+td.zero { color: var(--warn); }
+td.partial { color: var(--partial); }
+td.full { color: var(--good); }
+td.scored a { color: inherit; }
+td.empty { color: var(--muted); }
+.split { box-shadow: inset 1px 0 var(--line); }
+/* A game's title is set on two lines, split between words, and every game's column is as wide as the widest of
+   those lines, so the games line up evenly. The headings sit at the bottom, so a one-line one lines up with the rest. */
+.game { width: calc(var(--game-chars, 7) * 1ch + 24px); min-width: calc(var(--game-chars, 7) * 1ch + 24px); }
+th.game { white-space: normal; }
+td small { display: block; color: var(--muted); font-size: 12px; font-weight: 400; }
+/* Half of a model's line, which is 1.4em tall. */
+td small.half { height: 0.7em; }
+@media (min-width: 720px) {
+  .total { position: sticky; z-index: 1; }
+  th.total { z-index: 3; }
+  .name, .split { box-shadow: none; }
+  .total.last { box-shadow: inset -1px 0 var(--line); }
+}
+@media (max-width: 600px) {
+  body { padding-bottom: 16px; font-size: 13px; }
+  .top { margin-bottom: 20px; }
+  h1 { font-size: 24px; }
+  .head p { font-size: 13px; }
+  th, td { padding: 8px; }
+  td small { font-size: 11px; }
+}

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Realtime Player</title>
+<!-- Dark from the first paint, before the player and its styles arrive, which it fetches straight away. -->
+<link rel="preload" href="site-bar.css" as="style">
+<link rel="preload" href="site-bar.js" as="script">
+<link rel="preload" href="player.css" as="style">
+<style>
+  html, body { margin: 0; height: 100%; background: #12141c; }
+</style>
+</head>
+<body>
+<script src="player.js"></script>
+</body>
+</html>

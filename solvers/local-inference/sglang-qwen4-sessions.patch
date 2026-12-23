@@ -1,0 +1,166 @@
+diff --git a/python/sglang/srt/layers/attention/qsa/metadata.py b/python/sglang/srt/layers/attention/qsa/metadata.py
+index 9346d0281f..c7f7b065d8 100644
+--- a/python/sglang/srt/layers/attention/qsa/metadata.py
++++ b/python/sglang/srt/layers/attention/qsa/metadata.py
+@@ -96,6 +96,14 @@ class QSAIndexerMetadata(msgspec.Struct, frozen=True):
+     defer_block_expansion: bool = False
+     # Host copy of the extend sequence_lengths; lets prefill MQA skip a device sync.
+     prefill_sequence_lengths_cpu: Optional[Tuple[int, ...]] = None
++    # Extend only, when a row's cached prefix ends inside a group, as a streaming
++    # session's next turn does: [groups, ratio] whether each planned member comes
++    # before its row's prefix, and those members' keys (one tensor per
++    # full-attention layer, in the pool's order) and RoPE coordinates, copied from
++    # the pending ring before this forward stores its own tokens there.
++    compress_ring_member_mask: Optional[torch.Tensor] = None
++    compress_ring_keys: Optional[Tuple[torch.Tensor, ...]] = None
++    compress_ring_rope: Optional[torch.Tensor] = None
+ 
+     def get_seqlens_int32(self) -> torch.Tensor:
+         return self.sequence_lengths.to(torch.int32)
+diff --git a/python/sglang/srt/layers/attention/qsa/qsa_indexer.py b/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+index 44986091af..0a4d096bda 100644
+--- a/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
++++ b/python/sglang/srt/layers/attention/qsa/qsa_indexer.py
+@@ -341,6 +341,42 @@ class QSAIndexer(MultiPlatformOp):
+                 source_rope = build_rope_position_matrix(
+                     rope_positions, token_k.shape[0]
+                 )
++            if metadata.compress_ring_member_mask is not None:
++                # A row whose cached prefix ends inside a group (a streaming
++                # session's next turn) completes that group with its members
++                # from before the prefix, read from the pending ring before
++                # this forward stored its own tokens there.
++                tokens = source_keys.shape[0]
++                if source_rope.shape[0] < tokens:
++                    raise ValueError(
++                        "QSA extend RoPE matrix is shorter than its keys: "
++                        f"rope={source_rope.shape[0]}, keys={tokens}"
++                    )
++                ring_keys = metadata.compress_ring_keys[
++                    pool._transfer_full_attention_id(self.layer_id)
++                ]
++                source_keys = torch.cat(
++                    [
++                        source_keys,
++                        ring_keys.reshape(-1, *source_keys.shape[1:]).to(
++                            source_keys.dtype
++                        ),
++                    ]
++                )
++                source_rope = torch.cat(
++                    [
++                        source_rope[:tokens],
++                        metadata.compress_ring_rope.to(source_rope.dtype),
++                    ]
++                )
++                ring_locs = tokens + torch.arange(
++                    group_locs.numel(), device=group_locs.device, dtype=torch.long
++                ).view_as(group_locs)
++                group_locs = torch.where(
++                    metadata.compress_ring_member_mask,
++                    ring_locs,
++                    group_locs.clamp_min(0),
++                )
+         else:
+             # Paged eager rows (speculative fallback) complete at most one
+             # group each; the pending ring still holds all of its members.
+diff --git a/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py b/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+index e82b94e3ab..d3943b52cf 100644
+--- a/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
++++ b/python/sglang/srt/layers/attention/qwen_sparse_attn_backend.py
+@@ -742,10 +742,10 @@ class QwenSparseAttnBackend(AttentionBackend):
+         prefix_lens = (lengths - extend_lens).clamp_min(0)
+         # Prefix sharing is page-granular and the page is a ratio
+         # multiple, so a matched prefix always covers whole groups. A
+-        # misaligned prefix would leave a shared group half-written.
+-        # As in _qsa_write_plan, skip the CPU-fallback assertion on NPU.
+-        if not _is_npu:
+-            torch._assert_async((prefix_lens % ratio == 0).all())
++        # streaming session's next turn continues from its last token
++        # instead, which can end inside a group: that group's members before
++        # the prefix come from the pending ring (_ring_members), the rest from
++        # this forward.
+         # Each row spans at most ceil(extend_len / ratio) blocks, so the
+         # token count and row count bound the plan without a sync.
+         capacity = int(forward_batch.input_ids.numel()) // ratio + int(lengths.numel())
+@@ -760,6 +760,54 @@ class QwenSparseAttnBackend(AttentionBackend):
+             prefix_lens=prefix_lens,
+         )
+ 
++    def _ring_members(
++        self,
++        *,
++        forward_batch,
++        sequence_lengths,
++        group_positions,
++        group_sequence_ids,
++        row_req_pool_indices,
++    ):
++        """For an extend whose cached prefix ends inside a group in some row: which
++        members of each planned group come before its row's prefix, and their keys
++        in every full-attention layer and their RoPE coordinates, read from the
++        pending ring now, before this forward's own tokens overwrite it. None when
++        every prefix is group-aligned, as prefix sharing and chunking keep it."""
++        ratio = self.compress_ratio
++        batch_size = sequence_lengths.numel()
++        extend_lens_cpu = forward_batch.extend_seq_lens_cpu
++        if forward_batch.seq_lens_cpu is not None and extend_lens_cpu is not None:
++            prefixes = (
++                int(length) - int(extend)
++                for length, extend in zip(
++                    forward_batch.seq_lens_cpu[:batch_size].tolist(),
++                    extend_lens_cpu[:batch_size],
++                )
++            )
++            aligned = all(prefix <= 0 or prefix % ratio == 0 for prefix in prefixes)
++        else:
++            extend_lens = forward_batch.extend_seq_lens.long()[:batch_size]
++            prefix_lens = (sequence_lengths.long() - extend_lens).clamp_min(0)
++            aligned = not bool((prefix_lens % ratio).any())
++        if aligned:
++            return None, None, None
++        pool = self.token_to_kv_pool
++        ring = pool.qsa_ring_size
++        extend_lens = forward_batch.extend_seq_lens.long()[:batch_size]
++        prefix_lens = (sequence_lengths.long() - extend_lens).clamp_min(0)
++        rows = group_sequence_ids.long()
++        offsets = torch.arange(ratio, device=rows.device, dtype=torch.long)
++        positions = group_positions.long()[:, None] - (ratio - 1) + offsets
++        mask = positions < prefix_lens[rows][:, None]
++        requests = row_req_pool_indices.long()[rows][:, None]
++        # Members in this forward read the inert dump rows [0, ring) instead.
++        slots = torch.where(
++            mask, requests * ring + positions % ring, positions % ring
++        ).flatten()
++        keys = tuple(buffer[slots] for buffer in pool.qsa_key_state_buffer_pool)
++        return mask, keys, pool.qsa_rope_position_buffer[slots]
++
+     def _metadata_from_forward_batch(self, forward_batch) -> QwenSparseAttnMetadata:
+         self._require_chain_speculation(
+             forward_batch.forward_mode,
+@@ -868,6 +916,15 @@ class QwenSparseAttnBackend(AttentionBackend):
+             )
+         )
+         decode_like = speculative_paged or forward_batch.forward_mode.is_decode()
++        ring_member_mask, ring_keys, ring_rope = None, None, None
++        if group_member_rows is not None and write_locs.numel():
++            ring_member_mask, ring_keys, ring_rope = self._ring_members(
++                forward_batch=forward_batch,
++                sequence_lengths=sequence_lengths,
++                group_positions=group_positions,
++                group_sequence_ids=group_sequence_ids,
++                row_req_pool_indices=row_req_pool_indices,
++            )
+         if decode_like:
+             decode_logical_positions = (
+                 logical_positions.to(torch.int32)
+@@ -942,6 +999,9 @@ class QwenSparseAttnBackend(AttentionBackend):
+                 and decode_logical_positions is not None
+             ),
+             prefill_sequence_lengths_cpu=prefill_sequence_lengths_cpu,
++            compress_ring_member_mask=ring_member_mask,
++            compress_ring_keys=ring_keys,
++            compress_ring_rope=ring_rope,
+         )
+         return QwenSparseAttnMetadata(
+             sequence_lengths=sequence_lengths,

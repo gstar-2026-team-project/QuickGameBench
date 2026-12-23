@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QuickGameBench recordings</title>
+<meta name="description" content="The games people played on the site, each with its actions and its result">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%236ea2ff'/%3E%3Cpath d='M6.9 7.5v17l11.8-8.5zM15.4 7.5v17l11.8-8.5z' fill='%2312141c'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="../games/site-bar.css">
+<script src="../games/username.js"></script>
+<style>
+  :root { --bg: #12141c; --panel: #1a1d27; --line: #2a2f40; --fg: #e7eaef; --muted: #98a1ae; --accent: #6ea2ff; --good: #7fcf6a; --mid: #f2b950; }
+  * { box-sizing: border-box; }
+  body { margin: 0; padding: 0 0 60px; background: var(--bg); color: var(--fg); font: 15px/1.5 ui-sans-serif, system-ui, -apple-system, sans-serif; }
+  a { color: var(--accent); text-decoration: none; } a:hover { text-decoration: underline; }
+  h1 { margin: 0 0 6px; font-size: 28px; }
+  h2 { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-weight: 600; text-transform: uppercase; letter-spacing: .05em; }
+  header.head { margin-bottom: 20px; } .muted { color: var(--muted); }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 6px 0; overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+  th, td { padding: 10px 18px; text-align: left; white-space: nowrap; }
+  th { color: var(--muted); font-weight: 500; font-size: 13px; border-bottom: 1px solid var(--line); }
+  tr + tr td { border-top: 1px solid var(--line); } tbody tr { cursor: pointer; } tbody tr:hover td { background: #20242f; }
+  .badge { display: inline-block; min-width: 40px; text-align: center; padding: 1px 8px; border-radius: 999px; font-weight: 600; font-size: 13px; color: #12141c; }
+  .badge.full { background: var(--good); } .badge.part { background: var(--mid); } .badge.none { background: #4a5160; color: var(--fg); }
+  .empty { padding: 18px; margin: 0; }
+  .other { margin-top: 18px; font-size: 14px; }
+  .passcode { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; max-width: 480px; }
+  .passcode input { flex: 1 1 200px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel); color: var(--fg); font: inherit; }
+  button { background: var(--panel); color: var(--fg); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font: inherit; cursor: pointer; }
+  button:hover { border-color: var(--accent); }
+  .game { display: grid; grid-template-columns: minmax(0, 2fr) minmax(260px, 1fr); gap: 20px; align-items: start; }
+  @media (max-width: 900px) { .game { grid-template-columns: 1fr; } }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; } .panel + .panel { margin-top: 14px; }
+  .panel p { margin: 0 0 10px; } .panel p:last-child { margin-bottom: 0; }
+  .action { padding: 6px 0; border-top: 1px solid var(--line); color: var(--fg); } .action:first-child { border-top: 0; }
+  .action .at { display: inline-block; min-width: 64px; color: var(--muted); font-size: 13px; margin-right: 8px; font-variant-numeric: tabular-nums; }
+  kbd { display: inline-block; min-width: 22px; text-align: center; padding: 0 6px; border: 1px solid var(--muted); border-radius: 5px; font: 13px ui-monospace, Menlo, monospace; color: var(--fg); }
+  code { display: block; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; color: var(--fg);
+    font: 13px/1.5 ui-monospace, Menlo, monospace; word-break: break-all; user-select: all; }
+  .play { display: inline-block; margin-top: 8px; padding: 7px 14px; border-radius: 8px; background: var(--accent); color: #12141c; font-weight: 600; }
+  .play:hover { text-decoration: none; filter: brightness(1.1); }
+  .page { padding-top: 28px; }
+</style>
+</head>
+<body>
+<header class="top"></header>
+<script src="../games/site-bar.js"></script>
+<main id="page" class="wrap page"><p class="muted">Loading…</p></main>
+<script>
+// People's games on the site, as the logging endpoint keeps them (deploy/recordings/, framework/RECORDINGS.md), which
+// this page asks it for: the list of them, and with ?id=<id>, one game, with its result and every action taken in it.
+// The endpoint has no pages of its own, and keeps no frames: framework/replay.py renders a game from its seed and actions.
+// The list is the games played in this browser, by the random id the player keeps in it, or the one ?player=<id>
+// brings, a sitting of the exam's with ?exam=<sitting>, and with ?all, every game, once it is given the team's passcode,
+// which it asks for each time and keeps nowhere. A game opens for anyone with its address, its id being enough.
+// ?log=<url> asks a local endpoint instead, on localhost or 127.0.0.1, as the player's ?log= sends its games to one, and
+// no other, so a link cannot send this browser's id or the passcode anywhere else.
+(async () => {
+  "use strict";
+  const params = new URLSearchParams(location.search), $ = id => document.getElementById(id), page = $("page");
+  const LOG = (url => { try { return ["localhost", "127.0.0.1"].includes(new URL(url).hostname) ? url : null; } catch { return null; } })(params.get("log"));
+  const ENDPOINT = (LOG || "https://recordings.quickgamebench.com").replace(/\/?$/, "");
+  const ALL = params.has("all"), SITTING = params.get("exam"), ID = params.get("id");
+  const stored = (key, value) => {
+    try {
+      if (value === undefined) return localStorage.getItem(key);
+      if (value === null) localStorage.removeItem(key); else localStorage.setItem(key, value);
+    } catch { return null; }
+  };
+  const PLAYER = params.get("player") || stored("realtime-player");
+  // What a request brings: this browser's id and the sitting's. The team's passcode goes in a header, never in the address.
+  const asked = () => new URLSearchParams({ ...(PLAYER ? { player: PLAYER } : {}), ...(SITTING ? { exam: SITTING } : {}) });
+  // Another view of this page, opened as this one was: the team's view, the sitting, the endpoint and the browser's id.
+  const view = (extra = {}) => "?" + [...(ALL ? ["all"] : []), ...Object.entries({ ...(SITTING ? { exam: SITTING } : {}),
+    ...(LOG ? { log: LOG } : {}), ...(params.get("player") ? { player: params.get("player") } : {}), ...extra })
+    .map(([k, v]) => `${k}=${encodeURIComponent(v)}`)].join("&");
+  // The list of this browser's games, and of every game, from the same endpoint.
+  const logged = LOG ? `log=${encodeURIComponent(LOG)}` : "";
+  const OWN = `?${logged}`, EVERY = `?all${logged ? `&${logged}` : ""}`;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const link = (text, href) => Object.assign(el("a", null, text), { href });
+  const titled = text => String(text).replace(/[A-Za-z]+/g, w => w[0].toUpperCase() + w.slice(1).toLowerCase());  // bastion-line as Bastion-Line
+  const performanceText = r => r.toFixed(3).replace(/(\.\d*?)0+$/, "$1").replace(/\.$/, ".0");  // 1.0, 0.6, 0.25, 0.333
+  const scoreText = s => typeof s === "number" && !Number.isInteger(s) ? String(Number(s.toFixed(2))) : String(s ?? "");  // 2.95, not 2.951388888888885
+  const seconds = f => `${(f / 24).toFixed(2)} s`;
+  const notice = text => page.replaceChildren(el("p", "muted", text));
+
+  if (!ID) return list();
+  return game();
+
+  // The team's passcode, asked for on the page, and again after one the endpoint refused.
+  function ask(refused) {
+    return new Promise(done => {
+      const form = el("form", "passcode"), input = Object.assign(el("input"), { type: "password", autocomplete: "current-password", placeholder: "Passcode", required: true });
+      form.append(input, el("button", null, "Show every game"));
+      form.onsubmit = e => { e.preventDefault(); done(input.value); };
+      const other = el("p", "other");
+      other.append(link("← This browser's games", OWN));
+      page.replaceChildren(el("h1", null, "Every game"),
+        el("p", "muted", refused ? "That is not the team's passcode." : "Every browser's games need the team's passcode."), form, other);
+      input.focus();
+    });
+  }
+
+  // The games this page lists, newest first, each opening its own page: in the team's view, once the endpoint takes the
+  // passcode, which is asked for every time the list is opened and kept nowhere.
+  async function list() {
+    stored("realtime-passcode", null);  // one a browser kept before the page stopped keeping it
+    let passcode = ALL ? await ask(false) : null, answer;
+    for (;;) {
+      answer = await fetch(`${ENDPOINT}/games?${asked()}`, { cache: "no-store", headers: passcode ? { Authorization: `Bearer ${passcode}` } : {} }).catch(() => null);
+      if (!(ALL && answer?.status === 403)) break;
+      passcode = await ask(true);
+    }
+    const games = answer?.ok ? await answer.json() : null;
+    const where = ALL ? `in every browser: ${games?.length ?? 0} games` : SITTING ? "in one sitting of the exam" : "in this browser";
+    const head = el("header", "head");
+    head.append(el("h1", null, "Recordings"), el("p", "muted", `Games played on quickgamebench.com ${where}.`));
+    const card = el("section", "card");
+    if (!games) card.append(el("p", "empty", "The games could not be loaded."));
+    else if (!games.length) {
+      const none = el("p", "empty", "No games yet. ");
+      none.append(link("Play one", "../#games"), ".");
+      card.append(none);
+    } else {
+      const table = el("table"), headRow = el("tr"), body = el("tbody"), thead = el("thead");
+      for (const name of ["When", "Game", "Username", "Score", "Performance", "Length", ...(ALL ? ["Player"] : [])]) headRow.append(el("th", null, name));
+      for (const m of games) {
+        const row = el("tr"), href = view({ id: m.id }), performance = typeof m.performance === "number" ? m.performance : null;
+        const when = el("td"), badge = el("td");
+        when.append(link(new Date((Number(m.received) || 0) * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" }), href));
+        if (m.left) badge.append(el("span", "badge none", "left early"));
+        else if (performance !== null) badge.append(el("span", `badge ${performance >= 1 ? "full" : performance <= 0 ? "none" : "part"}`, performanceText(performance)));
+        row.append(when, el("td", null, titled(m.game ?? "")), el("td", null, m.username ?? ""), el("td", null, scoreText(m.score)), badge,
+          el("td", null, `${((m.frames || 0) / 24).toFixed(1)} s`), ...(ALL ? [el("td", "muted", String(m.player ?? "").slice(0, 8))] : []));
+        row.onclick = e => { if (!e.target.closest("a")) location.href = href; };
+        body.append(row);
+      }
+      thead.append(headRow);
+      table.append(thead, body);
+      card.append(table);
+    }
+    const other = el("p", "other muted");
+    other.append(ALL || SITTING ? link("← This browser's games", OWN) : link("Every browser's games, with the team's passcode →", EVERY));
+    page.replaceChildren(head, card, other);
+  }
+
+  // One game, by its id: its result, every action taken in it, its milestones and latency, and its two files.
+  async function game() {
+    const file = name => `${ENDPOINT}/games/${encodeURIComponent(ID)}/${name}?${asked()}`;
+    const got = async name => {
+      const answer = await fetch(file(name), { cache: "no-store" }).catch(() => null);
+      return answer?.ok ? answer.text() : answer ? "" : null;
+    };
+    const [metaText, actionsText] = await Promise.all([got("meta.json"), got("actions.jsonl")]);
+    if (!metaText) return notice(metaText === null ? "This game could not be loaded." : "There is no game with this address.");
+    const meta = JSON.parse(metaText), actions = (actionsText || "").split("\n").filter(Boolean).map(JSON.parse);
+    const title = titled(meta.game ?? ""), total = Math.max(1, meta.frames || 1);
+    document.title = `${title} · QuickGameBench recordings`;
+    // The performance in the game's published result; older recordings have it on its own, and older still call it "reward".
+    const scored = (meta.result && typeof meta.result.performance === "number") ? meta.result.performance : meta.performance ?? meta.reward;
+    const when = new Date(meta.received * 1000).toLocaleString([], { dateStyle: "medium", timeStyle: "short" });
+    // The game on this site, never an address the game was sent with, which anyone could have written.
+    const original = `../games/${encodeURIComponent(meta.game)}/`;
+    const head = el("header", "head"), back = el("p");
+    back.append(link("← Recordings", view()));
+    head.append(el("h1", null, `${title} · score ${scoreText(meta.score)}` + (scored == null ? "" : ` · performance ${performanceText(scored)}`)),
+      // A game whose page was closed before it ended says so.
+      el("p", "muted", [when, `seed ${meta.seed}`, `${(total / 24).toFixed(1)} s`, ...(meta.left ? ["left before the end"] : []), `${actions.length} actions`].join(" · ")),
+      Object.assign(link("Play this game again →", original + (Number.isInteger(meta.seed) ? `?seed=${meta.seed}` : "")), { className: "play", target: "_blank" }));
+
+    const KEYS = { ArrowLeft: "◀", ArrowRight: "▶", ArrowUp: "▲", ArrowDown: "▼", " ": "Space", Escape: "Esc" };
+    const describe = a => {
+      const parts = [], at = a.mouse ? ` at ${a.mouse.join(", ")}` : "";
+      const keys = (verb, list) => { if (list && list.length) { parts.push(verb + " "); list.forEach(k => parts.push(el("kbd", null, KEYS[k] || k), " ")); } };
+      keys("press", a.keys_down); keys("release", a.keys_up);
+      if (a.mouse_down && a.mouse_down.length) parts.push(`click ${a.mouse_down.join(", ")}${at} `);
+      if (a.mouse_up && a.mouse_up.length) parts.push(`let go ${a.mouse_up.join(", ")}${at} `);
+      if (a.mouse && !(a.mouse_down && a.mouse_down.length) && !(a.mouse_up && a.mouse_up.length)) parts.push(`move to ${a.mouse.join(", ")}`);
+      return parts;
+    };
+    const panel = (heading, ...children) => { const p = el("section", "panel"); p.append(el("h2", null, heading), ...children); return p; };
+    const rows = list => list.map(([at, ...text]) => { const row = el("div", "action"); row.append(el("span", "at", at), ...text); return row; });
+
+    // Every action, at the time it was taken.
+    const taken = el("div");
+    taken.append(...(actions.length ? rows(actions.map(a => [seconds(a.frame), ...describe(a.action || {})])) : [el("p", "muted", "No actions.")]));
+    const side = el("div");
+    // The milestones the game reached, and when; recordings made before milestones have none.
+    if (meta.milestones && typeof meta.milestones === "object") {
+      const reached = el("div", "muted");
+      reached.append(...rows(Object.entries(meta.milestones).map(([id, f]) => f === null ? ["not reached", id] : [seconds(f), `✓ ${id}`])));
+      side.append(panel("Milestones", reached));
+    }
+    // Per note, the frames from when it appeared to when it was hit (for a drag, its press), and for a drag when it was done.
+    if (Array.isArray(meta.latency)) {
+      const notes = el("div", "muted");
+      notes.append(...rows(meta.latency.map(l => [`note ${l.note} · ${l.kind}`, l.frames == null ? "missed or not reached" :
+        `hit ${l.frames} frames (${(l.frames / 24).toFixed(2)} s) after it appeared` + (l.completed != null ? `, done after ${l.completed - l.appeared}` : "")])));
+      side.append(panel("Latency", notes));
+    }
+    // Its two files, made here, as a browser downloads a file of another site only by opening it, and in the team's view,
+    // the command that renders the game from them on a computer with the repository.
+    const files = el("p");
+    for (const [name, body] of [["meta.json", metaText], ["actions.jsonl", actionsText || ""]])
+      files.append(...(files.childNodes.length ? [" · "] : []),
+        Object.assign(link(name, URL.createObjectURL(new Blob([body], { type: "application/json" }))), { download: name }));
+    const kept = [el("p", "muted", "The game keeps its seed and actions, which redraw every frame."), files];
+    if (ALL) kept.push(el("p", "muted", "Render it on a computer with the repository:"), el("code", null, `uv run python -m framework.replay ${ENDPOINT}/games/${ID} ${meta.game}.webp`));
+    side.append(panel("Files", ...kept));
+
+    const body = el("div", "game");
+    body.append(panel("Actions", taken), side);
+    page.replaceChildren(back, head, body);
+  }
+})();
+</script>
+</body>
+</html>

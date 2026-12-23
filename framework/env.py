@@ -1,0 +1,2 @@
+FPS = 24
+FRAME_SIZE = 768

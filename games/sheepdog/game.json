@@ -1,0 +1,31 @@
+{
+  "title": "Sheepdog",
+  "brief": "Herd all 8 sheep into the fenced corner.\nClick to send the dog there.\nSheep run from the dog.",
+  "description_not_for_agent_use": "Sheepdog, a herding game: eight sheep graze far from a pen in one corner of a field, and the player clicks to send a dog that the sheep run from, driving them through a funnel of fences into the pen, within 60 seconds.",
+  "controls_not_for_agent_use": "A left click on the field sends the dog there: it walks there at 6 pixels a frame and stops.",
+  "score_not_for_agent_use": "Sheep penned: 8 when all eight are in the pen.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_moved",
+      "description": "The dog moved."
+    },
+    {
+      "id": "first_penned",
+      "description": "A sheep was penned."
+    },
+    {
+      "id": "four_penned",
+      "description": "Four sheep were penned."
+    },
+    {
+      "id": "all_penned",
+      "description": "All eight sheep were penned: the goal."
+    }
+  ]
+}

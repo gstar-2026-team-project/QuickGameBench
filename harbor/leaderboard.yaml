@@ -1,0 +1,81 @@
+# The Harbor Hub leaderboard of this repo's tasks, in the realtime-games dataset (tasks/dataset.toml, published from tasks/).
+# Create:  harbor hub leaderboard create --config harbor/leaderboard.yaml --rows harbor/leaderboard-rows.yaml
+package: gstar-2026-team-project/realtime-games
+name: framework
+title: Realtime framework
+description: Each solver and model on every game, at the game's fixed seed, playing through the realtime interface, graded by a separate verifier from the first game only. Performance is the mean of the games' performances, each from 0.0 to 1.0 by the game's own rule. Cost is the model cost of all the games at API prices, and for an open model the team runs on its own GPU, game by game the lower of its tokens at the cheapest per-token price of Fireworks, Baseten, DeepInfra and Prime Intellect, where one serves it, and the time its agent ran at $4.50 an hour, the on-demand price of one H100 or RTX PRO 6000.
+visibility: public
+
+metadata_schema:
+  type: object
+  properties:
+    agent:
+      type: string
+      description: The solver, a folder in solvers/ of gstar-2026-team-project/realtime-framework
+    type:
+      type: string
+      description: What decides the solver's actions, script, reasoning (an LLM) or decision (a decision model)
+    model:
+      type: string
+      description: The model the solver used, if any
+    effort:
+      type: string
+      description: The thinking effort the model actually ran at, which the solver's Harbor agent reads from its own session log
+    job:
+      type: object
+      description: The Hub job the trials come from, the first if they come from several
+metrics_schema:
+  type: object
+  properties:
+    reward:
+      type: number
+      description: Mean performance over the tasks, from 0.0 to 1.0 (Harbor names this metric reward)
+    total_cost_usd:
+      type: number
+      minimum: 0
+      description: Model cost for all the tasks at API prices, open models at the lower of a provider's per-token price and the time on the team's GPU at $4.50 an hour, in USD
+    display_cost:
+      type: string
+      description: total_cost_usd as shown, such as $0.42
+
+columns:
+- id: agent
+  header: Agent
+  accessor: metadata.agent
+  type: text
+- id: type
+  header: Type
+  accessor: metadata.type
+  type: text
+- id: model
+  header: Model
+  accessor: metadata.model
+  type: text
+- id: effort
+  header: Effort
+  accessor: metadata.effort
+  type: text
+- id: reward
+  header: Performance
+  accessor: metrics.reward
+  type: number
+  align: right
+- id: cost
+  header: Cost
+  accessor: metrics.total_cost_usd
+  type: number
+  align: right
+  display_type: text
+  display_accessor: metrics.display_cost
+- id: job
+  header: Job
+  accessor: metadata.job.label
+  type: text
+  display_accessor: metadata.job
+  display_type: link
+  enable_sorting: false
+
+rank_by:
+- accessor: metrics.reward
+  direction: desc
+  nulls: last

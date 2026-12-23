@@ -1,0 +1,31 @@
+{
+  "title": "Reef Keeper",
+  "brief": "Keep at least one fish safe until the tide turns.\nTap approaching sharks to send them away.\nA missed pulse takes a second to recharge.",
+  "seed": 5,
+  "description_not_for_agent_use": "Protect three clownfish through twelve waves of approaching sharks.",
+  "controls_not_for_agent_use": "Tap a shark to repel it, tapping twice for a shark marked 2.",
+  "score_not_for_agent_use": "Each repel earns one defense point and surviving the tide earns all sixteen.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "milestones": [
+    {
+      "id": "first_repel",
+      "description": "Repel a shark."
+    },
+    {
+      "id": "wave_5",
+      "description": "Reach wave 5, the first shark marked 2, with a fish safe."
+    },
+    {
+      "id": "wave_9",
+      "description": "Reach wave 9, the first pair of sharks, with a fish safe."
+    },
+    {
+      "id": "protected",
+      "description": "Finish the tide with at least one fish."
+    }
+  ]
+}

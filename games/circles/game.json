@@ -1,0 +1,70 @@
+{
+  "title": "Circles",
+  "brief": "Click or drag each circle, before its ring closes.",
+  "description_not_for_agent_use": "An osu-style game with five notes, each shown again somewhere else until it is hit: two circles marked CLICK to click as their rings close, and three marked DRAG, whose ball is dragged along a path with arrows: a long straight one, one with a right-angled corner to go round, and an S, the last two shown a little at a time as their ball is dragged, and a drag let go of before its end shown again elsewhere.",
+  "controls_not_for_agent_use": "The mouse only: the cursor and the left button.",
+  "score_not_for_agent_use": "The number of notes hit: 0 to 5.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "milestones": [
+    {
+      "id": "clicked",
+      "description": "The mouse button was pressed."
+    },
+    {
+      "id": "first_circle_hit",
+      "description": "Note 1, a circle, was hit."
+    },
+    {
+      "id": "second_circle_hit",
+      "description": "Note 2, a circle, was hit."
+    },
+    {
+      "id": "third_pressed",
+      "description": "Note 3's start circle was pressed, starting its drag."
+    },
+    {
+      "id": "third_dragged",
+      "description": "Note 3's ball was dragged out of its start circle."
+    },
+    {
+      "id": "third_cleared",
+      "description": "Note 3's drag, along its straight path, was completed in time."
+    },
+    {
+      "id": "fourth_pressed",
+      "description": "Note 4's start circle was pressed, starting its drag."
+    },
+    {
+      "id": "fourth_dragged",
+      "description": "Note 4's ball was dragged out of its start circle."
+    },
+    {
+      "id": "fourth_cleared",
+      "description": "Note 4's drag, round the corner of its bent path, was completed in time."
+    },
+    {
+      "id": "fifth_pressed",
+      "description": "Note 5's start circle was pressed, starting its drag."
+    },
+    {
+      "id": "fifth_dragged",
+      "description": "Note 5's ball was dragged out of its start circle."
+    },
+    {
+      "id": "fifth_end_shown",
+      "description": "Note 5's path showed as far as its end circle, its ball dragged near enough the end."
+    },
+    {
+      "id": "fifth_cleared",
+      "description": "Note 5's drag, along its S-shaped path, was completed in time."
+    },
+    {
+      "id": "all_notes_hit",
+      "description": "All 5 notes were hit: the goal."
+    }
+  ]
+}

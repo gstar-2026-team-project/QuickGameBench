@@ -1,0 +1,39 @@
+{
+  "title": "Ledge Hop",
+  "brief": "Reach the golden flag in 60 seconds.\n[◀] [▶] run, [Space] jumps.",
+  "description_not_for_agent_use": "Ledge Hop, a side-scrolling platformer: run right over gaps, steps, moving planks, beetles and fire vents that flare up at random, to reach a golden flag within 60 seconds.",
+  "controls_not_for_agent_use": "The keyboard only: the left and right arrows run while held, and Space or the up arrow jumps.",
+  "score_not_for_agent_use": "How far toward the flag the runner got, in pixels, out of the 5559 from the start to the flag.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_gap_crossed",
+      "description": "The runner got across the first gap."
+    },
+    {
+      "id": "first_beetle_passed",
+      "description": "The runner got past the first beetle."
+    },
+    {
+      "id": "checkpoint_1",
+      "description": "The runner passed the first checkpoint flag."
+    },
+    {
+      "id": "checkpoint_2",
+      "description": "The runner passed the second checkpoint flag."
+    },
+    {
+      "id": "checkpoint_3",
+      "description": "The runner passed the third checkpoint flag."
+    },
+    {
+      "id": "flag_reached",
+      "description": "The runner reached the golden flag: the goal."
+    }
+  ]
+}

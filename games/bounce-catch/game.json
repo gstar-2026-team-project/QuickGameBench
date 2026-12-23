@@ -1,0 +1,31 @@
+{
+  "title": "Bounce Catch",
+  "brief": "Catch the falling balls in the basket.\nMove the mouse to move the basket.\nBalls bounce off the side walls.",
+  "description_not_for_agent_use": "Bounce Catch, a trajectory-prediction game: five waves of one ball each, fired from the top and flying for 4 s, falling under gravity and bouncing off the side walls 0, 1, 1, 2 and 2 times, where the player moves a basket along the floor to where each will land, and a missed wave repeats with a new ball, within 60 seconds.",
+  "controls_not_for_agent_use": "The mouse only: the basket moves toward the pointer's x position, at most 12 pixels a frame.",
+  "score_not_for_agent_use": "The waves cleared, each by catching its ball: 5 when all five are cleared.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_move",
+      "description": "The basket moved."
+    },
+    {
+      "id": "first_catch",
+      "description": "A ball landed in the basket."
+    },
+    {
+      "id": "three_caught",
+      "description": "Three balls were caught."
+    },
+    {
+      "id": "all_caught",
+      "description": "All five waves were cleared: the goal."
+    }
+  ]
+}

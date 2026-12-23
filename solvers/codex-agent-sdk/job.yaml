@@ -1,0 +1,9 @@
+# This solver's Harbor job, every model on the leaderboard: harbor run -c solvers/codex-agent-sdk/job.yaml
+agents:
+- {import_path: "solvers.codex-agent-sdk.agent:Agent", model_name: gpt-6.2-sol}
+- {import_path: "solvers.codex-agent-sdk.agent:Agent", model_name: gpt-6.3-astra}
+- {import_path: "solvers.codex-agent-sdk.agent:Agent", model_name: gpt-6.1-terra}
+- {import_path: "solvers.codex-agent-sdk.agent:Agent", model_name: gpt-6-luna}
+datasets:
+- path: tasks
+n_concurrent_trials: 2  # the games run in real time, so a laptop runs few at once

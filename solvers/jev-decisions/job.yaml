@@ -1,0 +1,6 @@
+# This solver's Harbor job, the latest Jev, which is on the leaderboard: harbor run -c solvers/jev-decisions/job.yaml
+agents:
+- {import_path: "solvers.jev-decisions.agent:Agent", model_name: jev-1.14.0}
+datasets:
+- path: tasks
+n_concurrent_trials: 2  # the games run in real time, so a laptop runs few at once

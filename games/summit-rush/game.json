@@ -1,0 +1,35 @@
+{
+  "title": "Summit Rush",
+  "brief": "Reach the summit in 60 seconds.\nHold [Up] for gas, release to brake,\nand steer with [Left] or [Right].",
+  "description_not_for_agent_use": "Drive a 2.34 km alpine course with three hairpins and eighteen slower cars before the 60-second clock expires.",
+  "controls_not_for_agent_use": "Hold Up to accelerate, release it to brake, and steer with Left and Right.",
+  "score_not_for_agent_use": "Distance travelled in metres on the 2,340 m course, with finish time recorded separately.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "start_gate",
+      "description": "The car passed the start gate, 16 m in."
+    },
+    {
+      "id": "top_speed",
+      "description": "The car reached its top speed of 216 km/h."
+    },
+    {
+      "id": "first_gate",
+      "description": "The car passed the gate 790 m in, a third of the course."
+    },
+    {
+      "id": "second_gate",
+      "description": "The car passed the gate 1550 m in, two thirds of the course."
+    },
+    {
+      "id": "finish_line",
+      "description": "The car crossed the finish line, 2340 m in: the goal."
+    }
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "title": "Balloon Guard",
+  "brief": "Move with Up and Down. Fire with Space.\nDodge incoming rocks.",
+  "description_not_for_agent_use": "Clear five waves of descending balloon carriers in one minute.",
+  "controls_not_for_agent_use": "Move with Up and Down. Fire with Space. Dodge incoming rocks.",
+  "score_not_for_agent_use": "Score counts cleared waves, up to five.",
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_pop",
+      "description": "Popped the first balloon."
+    },
+    {
+      "id": "goal",
+      "description": "Cleared all five waves."
+    }
+  ],
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orchard Slash</title>
+<!-- People play through the player, which this page loads: fetch it straight away. -->
+<link rel="preload" href="../player.js?gameRev=remap-2" as="script">
+<link rel="preload" href="../player.css" as="style">
+<style>
+  html, body { margin: 0; height: 100%; background: #12141c; }
+  body { display: grid; place-items: center; }
+  canvas { width: min(100vw, 100vh); height: min(100vw, 100vh); max-width: 768px; max-height: 768px; image-rendering: pixelated; }
+</style>
+</head>
+<body>
+<canvas id="screen" width="768" height="768"></canvas>
+<script src="../result.js?v=remap-2"></script>
+<script src="performance.js?v=remap-2"></script>
+<script src="vendor/fast-png.js?v=remap-2"></script>
+<script src="storybook.js?v=remap-2"></script>
+<script src="font/serif.js?v=remap-2"></script>
+<script src="assets/sheets.js?v=remap-2"></script>
+<script src="art.js?v=remap-2"></script>
+<script src="orchard-slash.js?v=remap-2"></script>
+</body>
+</html>

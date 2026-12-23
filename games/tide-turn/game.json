@@ -1,0 +1,16 @@
+{
+  "title": "Tide Turn",
+  "seed": 5,
+  "brief": "Steer the yellow fish with your pointer.\nEat smaller fish to grow.",
+  "description_not_for_agent_use": "Grow through three sizes in a reef where yesterday's predator becomes today's prey.",
+  "controls_not_for_agent_use": "Move the mouse, or drag a finger, to swim and eat on contact.",
+  "score_not_for_agent_use": "Each goal bite scores one point, up to five small fish, two striped fish and one red fish.",
+  "tags": {"needs_keyboard": false, "needs_mouse": true, "plays_on_phone": true},
+  "milestones": [
+    {"id": "first_bite", "description": "Eat a small fish."},
+    {"id": "rush_warning", "description": "Catch a second small fish and trigger the red fish rush."},
+    {"id": "first_growth", "description": "Eat five small fish and outgrow the striped fish."},
+    {"id": "second_growth", "description": "Eat two striped fish and outgrow the red fish."},
+    {"id": "grouper", "description": "Catch the red fish."}
+  ]
+}

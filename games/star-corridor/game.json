@@ -1,0 +1,35 @@
+{
+  "title": "Star Corridor",
+  "brief": "Clear five waves before the patrol ends.\nDestroy every ship before its wave repeats.\nMove with the arrow keys and shoot with [Space].",
+  "description_not_for_agent_use": "Clear five waves of ships during a sixty-second orbital patrol.",
+  "controls_not_for_agent_use": "Use the arrow keys to move and Space to shoot.",
+  "score_not_for_agent_use": "Wave clears award 5, 15, 20, 25 and 35 points, for 100 points in total.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": false,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "wave_1",
+      "description": "Cleared wave 1."
+    },
+    {
+      "id": "wave_2",
+      "description": "Cleared wave 2."
+    },
+    {
+      "id": "wave_3",
+      "description": "Cleared wave 3."
+    },
+    {
+      "id": "wave_4",
+      "description": "Cleared wave 4."
+    },
+    {
+      "id": "wave_5",
+      "description": "Cleared wave 5."
+    }
+  ]
+}

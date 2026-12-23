@@ -1,0 +1,5 @@
+# This solver's Harbor job: harbor run -c solvers/idle-agent/job.yaml
+agents:
+- import_path: solvers.idle-agent.agent:Agent
+datasets:
+- path: tasks

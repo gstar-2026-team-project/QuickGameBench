@@ -1,0 +1,22 @@
+/* The look of the site's bar along the top, which site-bar.js draws the same on every page: the homepage (../index.html),
+   the leaderboards, the exam, the list of games and each game's page (player.js), and the recordings
+   (../recordings/). Below the bar, each page puts its content in .wrap, the same column as the bar's
+   contents, so it starts under the logo, and has no padding of its own at the sides of the page, so the bar spans it.
+   Each page gives its colors, --fg, --muted and --line, and anything of its own, such as the homepage's bar staying in place. */
+:root { --gutter: 24px; }
+.top { border-bottom: 1px solid var(--line); font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; }
+/* One column, the bar's contents and the page's below them: as wide as the homepage's, less a gutter at each side. */
+.top .bar, .wrap { width: calc(min(1120px, 100%) - 2 * var(--gutter)); margin-inline: auto; }
+.top .bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 60px; }
+/* The logo, also in the homepage's footer. */
+.brand { display: flex; align-items: center; gap: 10px; color: var(--fg); font-weight: 700; font-size: 17px; letter-spacing: -0.01em; white-space: nowrap; text-decoration: none; }
+.brand:hover { text-decoration: none; }
+.brand svg { width: 26px; height: 26px; flex: none; }
+.top nav { display: flex; align-items: center; gap: 24px; font-size: 15px; white-space: nowrap; }
+.top nav a { color: var(--muted); text-decoration: none; }
+.top nav a:hover, .top nav a[aria-current] { color: var(--fg); }
+/* On a phone, a narrower gutter and smaller links. */
+@media (max-width: 640px) {
+  :root { --gutter: 16px; }
+  .top nav { gap: 16px; font-size: 14px; }
+}

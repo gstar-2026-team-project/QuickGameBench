@@ -1,0 +1,7 @@
+# This solver's Harbor job, mammoth-1 on the decision server: harbor run -c solvers/local-decisions/job.yaml
+# Run on the GPU machine, whose decision server listens on its Docker bridge, 172.17.0.1, which the task containers reach.
+agents:
+- {import_path: "solvers.local-decisions.agent:Agent", model_name: baselabs/mammoth-1, kwargs: {decisions_url: "http://172.17.0.1:8100"}}
+datasets:
+- path: tasks
+n_concurrent_trials: 1  # games at once share the GPU, and each step waits longer the more there are

@@ -1,0 +1,39 @@
+{
+  "title": "Juggle Desk",
+  "brief": "Click 20 lit lamps before time runs out.\nDodge falling crates with [A]/[D] or the arrow keys.",
+  "description_not_for_agent_use": "Juggle Desk, a divided-attention game: within 40 seconds, click 20 lamps that each stay lit for about 2 s on one panel, while stepping a robot out from under falling crates on the other.",
+  "controls_not_for_agent_use": "A and D or the left and right arrow keys step the robot one lane, and a left click on a lit lamp turns it off.",
+  "score_not_for_agent_use": "The lamps clicked, less one for each crate that hits the robot and each click on a dark lamp, never below 0, and the episode ends once it reaches 20.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": true,
+    "plays_on_phone": false
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "crate_dodged",
+      "description": "A crate landed beside the robot."
+    },
+    {
+      "id": "lamp_clicked",
+      "description": "A lit lamp was clicked."
+    },
+    {
+      "id": "five_lamps",
+      "description": "The score reached 5 lamps."
+    },
+    {
+      "id": "ten_lamps",
+      "description": "The score reached 10 lamps."
+    },
+    {
+      "id": "fifteen_lamps",
+      "description": "The score reached 15 lamps."
+    },
+    {
+      "id": "twenty_lamps",
+      "description": "The score reached 20 lamps: the goal."
+    }
+  ]
+}

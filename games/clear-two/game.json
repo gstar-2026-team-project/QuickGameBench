@@ -1,0 +1,83 @@
+{
+  "title": "Clear Two",
+  "brief": "Clear 2 rows with one piece.\n[◀] [▶] move\n[▼] soft drop\n[Space] rotate",
+  "description_not_for_agent_use": "A falling-block game with one goal: clear 2 rows with a single piece within 1 minute.",
+  "controls_not_for_agent_use": "The keyboard only: the left and right arrows move, the down arrow drops faster while held, and Space rotates.",
+  "score_not_for_agent_use": "The most rows cleared by one piece: 0, 1 or 2.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  },
+  "seed": 0,
+  "milestones": [
+    {
+      "id": "piece_placed",
+      "description": "A piece locked onto the board."
+    },
+    {
+      "id": "key_pressed",
+      "description": "A key was pressed."
+    },
+    {
+      "id": "moved_left",
+      "description": "A piece moved one column left."
+    },
+    {
+      "id": "moved_right",
+      "description": "A piece moved one column right."
+    },
+    {
+      "id": "rotated",
+      "description": "A piece rotated."
+    },
+    {
+      "id": "placed_left",
+      "description": "A piece locked at least one column left of where it appeared."
+    },
+    {
+      "id": "placed_right",
+      "description": "A piece locked at least one column right of where it appeared."
+    },
+    {
+      "id": "left_corner_covered",
+      "description": "The bottom-left cell was filled."
+    },
+    {
+      "id": "right_corner_covered",
+      "description": "The bottom-right cell was filled."
+    },
+    {
+      "id": "row_of_5",
+      "description": "A row had 5 of its 10 cells filled."
+    },
+    {
+      "id": "row_of_6",
+      "description": "A row had 6 of its 10 cells filled."
+    },
+    {
+      "id": "row_of_7",
+      "description": "A row had 7 of its 10 cells filled."
+    },
+    {
+      "id": "row_of_8",
+      "description": "A row had 8 of its 10 cells filled."
+    },
+    {
+      "id": "row_of_9",
+      "description": "A row had 9 of its 10 cells filled."
+    },
+    {
+      "id": "two_rows_of_9",
+      "description": "Two rows had 9 of their 10 cells filled at the same time."
+    },
+    {
+      "id": "row_cleared",
+      "description": "A row was cleared."
+    },
+    {
+      "id": "two_rows_cleared_by_one_piece",
+      "description": "One piece cleared 2 rows: the goal."
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# This solver's Harbor job, the base Qwen3.5-0.8B on an SGLang server: harbor run -c solvers/local-inference/job.yaml
+# Run on the GPU machine, whose SGLang server listens on its Docker bridge, 172.17.0.1, which the task containers reach.
+agents:
+- {import_path: "solvers.local-inference.agent:Agent", model_name: Qwen/Qwen3.5-0.8B, kwargs: {sglang_url: "http://172.17.0.1:30000"}}
+datasets:
+- path: tasks
+n_concurrent_trials: 1  # games at once share the GPU, and each turn waits longer the more there are

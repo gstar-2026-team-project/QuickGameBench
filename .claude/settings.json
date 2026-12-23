@@ -1,0 +1,40 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(harbor upload *)",
+      "Bash(harbor publish *)",
+      "Bash(harbor run *)",
+      "Bash(harbor init *)",
+      "Bash(harbor dataset add *)",
+      "Bash(harbor hub leaderboard *)",
+      "Bash(git push)",
+      "Bash(git push *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git fetch *)",
+      "Bash(git rebase *)",
+      "Bash(gh run *)",
+      "Bash(uv run *)",
+      "Bash(uv add *)",
+      "Bash(uv tool install harbor *)",
+      "Bash(python3 -m http.server *)",
+      "Bash(ln -sfn *)",
+      "Bash(kill *)"
+    ],
+    "deny": [
+      "Bash(git push --force*)",
+      "Bash(git push -f*)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f*)"
+    ]
+  },
+  "autoMode": {
+    "allow": [
+      "$defaults",
+      "Publishing this repository's games and jobs to the Harbor Hub under the gstar-2026-team-project org, publicly, is allowed: `harbor run`, `harbor publish`, `harbor upload`, `harbor init`, `harbor dataset add`, `harbor hub leaderboard` and `uv run python harbor/update_rows.py --apply`, piped forms such as `echo y | harbor publish ...` included, as games/CONTRIBUTING.md and harbor/README.md describe.",
+      "Committing this repository's changes and pushing them to main on GitHub (gstar-2026-team-project/realtime-framework) is allowed, from the checkout or a worktree, with `git fetch` and `git rebase` onto origin/main first, but never with --force.",
+      "Watching this repository's GitHub Actions runs with `gh run list` and `gh run watch` is allowed.",
+      "Running this repository's code and tools is allowed: `uv run`, `uv add`, `uv tool install harbor --with-editable .`, scratch scripts in /tmp or $CLAUDE_JOB_DIR/tmp run with `uv run python`, local servers on 127.0.0.1 such as `uv run python -m framework.server` and `python3 -m http.server`, symlinks under /private/tmp for them, and `kill` of processes the session started."
+    ]
+  }
+}

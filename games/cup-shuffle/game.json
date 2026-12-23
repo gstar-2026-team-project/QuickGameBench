@@ -1,0 +1,27 @@
+{
+  "title": "Cup Shuffle",
+  "brief": "Follow the coin and click the cup hiding it.\nClick the lifted cup to start each shuffle.",
+  "description_not_for_agent_use": "Cup Shuffle, a tracking game: in each of five rounds a coin shows under one of three identical cups, where the last round left it, a click on its lifted cup starts a shuffle of 1 to 6 swaps along fixed arcs, or it starts on its own after 5 seconds in the first round and 2 in the others, the shuffle runs on its own at about a second a swap, and the player has 2 seconds to click the cup hiding the coin.",
+  "controls_not_for_agent_use": "A left click on the lifted cup starts a round's shuffle, and a left click on a cup picks it after the last swap.",
+  "score_not_for_agent_use": "Right picks less wrong picks, never below 0, where 3 is a full score, so one wrong pick in five rounds still earns it. A round with no pick within 2 s scores 0.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_swap",
+      "description": "A swap began."
+    },
+    {
+      "id": "first_correct",
+      "description": "A pick found the coin."
+    },
+    {
+      "id": "three_ahead",
+      "description": "Right picks led wrong picks by three: the goal."
+    }
+  ]
+}

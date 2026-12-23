@@ -1,0 +1,35 @@
+{
+  "title": "Sinking Floor",
+  "brief": "Survive five waves of falling tiles.\nArrow keys or WASD to move.\nDark tiles crack, then orange tiles fall.",
+  "description_not_for_agent_use": "Sinking Floor, a survival game: keep a miner on a 9 by 9 floor of stone tiles over lava through five waves of patterns that crack and drop tiles, where a fall restarts the wave, within 60 seconds.",
+  "controls_not_for_agent_use": "The keyboard only: the arrow keys or W, A, S and D move the miner one tile, a held key keeps walking, and quick taps queue.",
+  "score_not_for_agent_use": "The waves survived, from 0 to 5: a fall restarts the wave and never ends the game.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "moved",
+      "description": "The miner walked to another tile."
+    },
+    {
+      "id": "dodged",
+      "description": "The miner walked off a tile marked to crack, or cracked."
+    },
+    {
+      "id": "wave_1",
+      "description": "The first wave was survived."
+    },
+    {
+      "id": "wave_3",
+      "description": "Three waves were survived."
+    },
+    {
+      "id": "all_waves",
+      "description": "All five waves were survived: the goal."
+    }
+  ]
+}

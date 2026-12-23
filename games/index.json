@@ -1,0 +1,27 @@
+{
+ "games": [
+  "balloon-guard",
+  "beam-up",
+  "belt-jigsaw",
+  "bounce-catch",
+  "butter-pan",
+  "circles",
+  "clear-two",
+  "cup-shuffle",
+  "juggle-desk",
+  "ledge-hop",
+  "marsh-shot",
+  "orchard-slash",
+  "paddle-bounce",
+  "prism-vault",
+  "reef-keeper",
+  "sheepdog",
+  "sinking-floor",
+  "star-corridor",
+  "summit-rush",
+  "tide-turn"
+ ],
+ "renamed": {
+  "tetris": "clear-two"
+ }
+}

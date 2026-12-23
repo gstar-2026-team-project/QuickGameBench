@@ -1,0 +1,31 @@
+{
+  "title": "Beam Up",
+  "brief": "Beam up every sheep before time runs out.\n[◀] [▶] [▲] [▼] or WASD fly the UFO.\nHold [Space] over a sheep to beam it up.",
+  "description_not_for_agent_use": "Beam Up: fly a UFO at a fixed height over a fenced pasture in rolling low-poly country, seen from above at an angle with the view scrolling after it, and beam up 5 sheep in three waves of 1, 2 and 2 within 45 seconds: one standing still, two walking and two that bolt from the UFO, holding Space to shine a beam that lasts 1.5 s on a charge and recharges in 0.5 s, and following each sheep as it keeps moving while the beam lifts it.",
+  "controls_not_for_agent_use": "The arrow keys or WASD fly the UFO, reaching 12 units a frame in 12 frames and taking as long to stop, and holding Space shines the beam on its charge, 36 frames when full, refilling 3 a frame while off and staying off once empty until full again: it lifts every sheep in a circle of radius 44 under the UFO, taking one kept in it 24 frames, while one that leaves it, or is still rising when the beam goes off, falls back to the ground.",
+  "score_not_for_agent_use": "Sheep beamed up: 5 when all three waves are cleared.",
+  "tags": {
+    "needs_keyboard": true,
+    "needs_mouse": false,
+    "plays_on_phone": false
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_lift",
+      "description": "The beam lifted a sheep off the ground."
+    },
+    {
+      "id": "first_sheep",
+      "description": "A sheep was beamed up, clearing the first wave."
+    },
+    {
+      "id": "three_sheep",
+      "description": "Three sheep were beamed up, clearing the first two waves."
+    },
+    {
+      "id": "all_sheep",
+      "description": "All 5 sheep were beamed up, clearing all three waves: the goal."
+    }
+  ]
+}

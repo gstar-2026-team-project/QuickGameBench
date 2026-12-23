@@ -1,0 +1,618 @@
+{
+ "updated": "2026-12-17",
+ "games": [
+  {
+   "name": "balloon-guard",
+   "title": "Balloon Guard"
+  },
+  {
+   "name": "beam-up",
+   "title": "Beam Up"
+  },
+  {
+   "name": "belt-jigsaw",
+   "title": "Belt Jigsaw"
+  },
+  {
+   "name": "bounce-catch",
+   "title": "Bounce Catch"
+  },
+  {
+   "name": "butter-pan",
+   "title": "Butter Pan"
+  },
+  {
+   "name": "circles",
+   "title": "Circles"
+  },
+  {
+   "name": "clear-two",
+   "title": "Clear Two"
+  },
+  {
+   "name": "cup-shuffle",
+   "title": "Cup Shuffle"
+  },
+  {
+   "name": "juggle-desk",
+   "title": "Juggle Desk"
+  },
+  {
+   "name": "ledge-hop",
+   "title": "Ledge Hop"
+  },
+  {
+   "name": "marsh-shot",
+   "title": "Marsh Shot"
+  },
+  {
+   "name": "orchard-slash",
+   "title": "Orchard Slash"
+  },
+  {
+   "name": "paddle-bounce",
+   "title": "Paddle Bounce"
+  },
+  {
+   "name": "prism-vault",
+   "title": "Prism Vault"
+  },
+  {
+   "name": "reef-keeper",
+   "title": "Reef Keeper"
+  },
+  {
+   "name": "sheepdog",
+   "title": "Sheepdog"
+  },
+  {
+   "name": "sinking-floor",
+   "title": "Sinking Floor"
+  },
+  {
+   "name": "star-corridor",
+   "title": "Star Corridor"
+  },
+  {
+   "name": "summit-rush",
+   "title": "Summit Rush"
+  },
+  {
+   "name": "tide-turn",
+   "title": "Tide Turn"
+  }
+ ],
+ "average": {
+  "performance": 0.7925,
+  "played": 20,
+  "games": {
+   "balloon-guard": {
+    "performance": 0.86,
+    "people": 5
+   },
+   "beam-up": {
+    "performance": 0.54,
+    "people": 5
+   },
+   "belt-jigsaw": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "bounce-catch": {
+    "performance": 0.86,
+    "people": 5
+   },
+   "butter-pan": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "circles": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "clear-two": {
+    "performance": 0.32,
+    "people": 5
+   },
+   "cup-shuffle": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "juggle-desk": {
+    "performance": 0.542,
+    "people": 5
+   },
+   "ledge-hop": {
+    "performance": 0.46,
+    "people": 5
+   },
+   "marsh-shot": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "orchard-slash": {
+    "performance": 0.58,
+    "people": 5
+   },
+   "paddle-bounce": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "prism-vault": {
+    "performance": 0.86,
+    "people": 5
+   },
+   "reef-keeper": {
+    "performance": 0.72,
+    "people": 5
+   },
+   "sheepdog": {
+    "performance": 0.608,
+    "people": 5
+   },
+   "sinking-floor": {
+    "performance": 0.82,
+    "people": 5
+   },
+   "star-corridor": {
+    "performance": 0.68,
+    "people": 5
+   },
+   "summit-rush": {
+    "performance": 1.0,
+    "people": 5
+   },
+   "tide-turn": {
+    "performance": 1.0,
+    "people": 5
+   }
+  }
+ },
+ "rows": [
+  {
+   "rank": 1,
+   "player": "participant-a",
+   "browser": false,
+   "games": {
+    "circles": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231934-circles-7e59e0"
+    },
+    "marsh-shot": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231920-marsh-shot-df074b"
+    },
+    "ledge-hop": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231820-ledge-hop-027a08"
+    },
+    "paddle-bounce": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231735-paddle-bounce-f49416"
+    },
+    "sheepdog": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231643-sheepdog-acf706"
+    },
+    "orchard-slash": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231601-orchard-slash-e9ee32"
+    },
+    "clear-two": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231455-tetris-8ec8c6"
+    },
+    "star-corridor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231346-star-corridor-ee8269"
+    },
+    "cup-shuffle": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231301-cup-shuffle-05ec60"
+    },
+    "balloon-guard": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231208-balloon-guard-dd10ff"
+    },
+    "belt-jigsaw": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231143-belt-jigsaw-67385a"
+    },
+    "beam-up": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-231046-beam-up-c31cc1"
+    },
+    "reef-keeper": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230951-reef-keeper-e7a112"
+    },
+    "butter-pan": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230903-butter-pan-ca0c45"
+    },
+    "prism-vault": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230806-prism-vault-ed66e0"
+    },
+    "sinking-floor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230704-sinking-floor-5efe17"
+    },
+    "summit-rush": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230601-summit-rush-c58174"
+    },
+    "juggle-desk": {
+     "performance": 0.8599999999999999,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230452-juggle-desk-7e07ac"
+    },
+    "bounce-catch": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230353-bounce-catch-c34237"
+    },
+    "tide-turn": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-230322-tide-turn-20abc5"
+    }
+   },
+   "played": 20,
+   "performance": 0.913
+  },
+  {
+   "rank": 2,
+   "player": "participant-b",
+   "browser": false,
+   "games": {
+    "clear-two": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234934-tetris-6328f9"
+    },
+    "belt-jigsaw": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234854-belt-jigsaw-f09bd4"
+    },
+    "orchard-slash": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234748-orchard-slash-556b36"
+    },
+    "beam-up": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234651-beam-up-49f96e"
+    },
+    "paddle-bounce": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234635-paddle-bounce-1af5f6"
+    },
+    "reef-keeper": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234544-reef-keeper-bb5e9d"
+    },
+    "summit-rush": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234445-summit-rush-ee4b6c"
+    },
+    "juggle-desk": {
+     "performance": 0.8599999999999999,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234356-juggle-desk-14da9d"
+    },
+    "ledge-hop": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234248-ledge-hop-1e268b"
+    },
+    "bounce-catch": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234140-bounce-catch-882f5a"
+    },
+    "balloon-guard": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234046-balloon-guard-6fb35b"
+    },
+    "circles": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-234021-circles-9ad2fc"
+    },
+    "star-corridor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233924-star-corridor-ddfe07"
+    },
+    "butter-pan": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233828-butter-pan-f3d88a"
+    },
+    "sheepdog": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233756-sheepdog-f8ebfd"
+    },
+    "tide-turn": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233730-tide-turn-66e203"
+    },
+    "prism-vault": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233638-prism-vault-92a3f3"
+    },
+    "marsh-shot": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233607-marsh-shot-d3ff08"
+    },
+    "cup-shuffle": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233518-cup-shuffle-20a087"
+    },
+    "sinking-floor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-233429-sinking-floor-979000"
+    }
+   },
+   "played": 20,
+   "performance": 0.843
+  },
+  {
+   "rank": 3,
+   "player": "participant-c",
+   "browser": false,
+   "games": {
+    "clear-two": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232752-tetris-78d5f5"
+    },
+    "circles": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232730-circles-989d15"
+    },
+    "butter-pan": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232707-butter-pan-ca5a9c"
+    },
+    "beam-up": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232622-beam-up-651c5b"
+    },
+    "cup-shuffle": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232538-cup-shuffle-f98c01"
+    },
+    "balloon-guard": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232506-balloon-guard-218c97"
+    },
+    "prism-vault": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232426-prism-vault-21128b"
+    },
+    "bounce-catch": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232351-bounce-catch-8e53b6"
+    },
+    "paddle-bounce": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232327-paddle-bounce-8d4ec3"
+    },
+    "sinking-floor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232223-sinking-floor-1d674c"
+    },
+    "star-corridor": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232113-star-corridor-e29bcf"
+    },
+    "belt-jigsaw": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-232020-belt-jigsaw-132613"
+    },
+    "orchard-slash": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231910-orchard-slash-4cd810"
+    },
+    "summit-rush": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231807-summit-rush-51d436"
+    },
+    "marsh-shot": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231750-marsh-shot-293a01"
+    },
+    "tide-turn": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231724-tide-turn-092626"
+    },
+    "ledge-hop": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231618-ledge-hop-65b82d"
+    },
+    "sheepdog": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231550-sheepdog-de5cd0"
+    },
+    "reef-keeper": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231451-reef-keeper-67feae"
+    },
+    "juggle-desk": {
+     "performance": 0.8599999999999999,
+     "recording": "https://quickgamebench.com/recordings/?id=20261215-231352-juggle-desk-1d5a6d"
+    }
+   },
+   "played": 20,
+   "performance": 0.833
+  },
+  {
+   "rank": 4,
+   "player": "participant-d",
+   "browser": false,
+   "games": {
+    "beam-up": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010718-beam-up-2ad459"
+    },
+    "ledge-hop": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010628-ledge-hop-349d05"
+    },
+    "butter-pan": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010547-butter-pan-31d7df"
+    },
+    "marsh-shot": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010538-marsh-shot-90a7dc"
+    },
+    "sheepdog": {
+     "performance": 0.01,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010435-sheepdog-10e8d6"
+    },
+    "star-corridor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010357-star-corridor-a8f775"
+    },
+    "clear-two": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010254-tetris-c24a87"
+    },
+    "summit-rush": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010154-summit-rush-e8629f"
+    },
+    "sinking-floor": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010050-sinking-floor-b1ae2e"
+    },
+    "cup-shuffle": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-010003-cup-shuffle-d52ec3"
+    },
+    "balloon-guard": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005919-balloon-guard-6439c2"
+    },
+    "reef-keeper": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005840-reef-keeper-0df239"
+    },
+    "circles": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005813-circles-d9b845"
+    },
+    "tide-turn": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005746-tide-turn-d176fd"
+    },
+    "belt-jigsaw": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005700-belt-jigsaw-3f5a88"
+    },
+    "juggle-desk": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005618-juggle-desk-0deb43"
+    },
+    "orchard-slash": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005516-orchard-slash-3b060d"
+    },
+    "paddle-bounce": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005504-paddle-bounce-a16d08"
+    },
+    "prism-vault": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005430-prism-vault-5d0036"
+    },
+    "bounce-catch": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-005357-bounce-catch-a6f18e"
+    }
+   },
+   "played": 20,
+   "performance": 0.7805
+  },
+  {
+   "rank": 5,
+   "player": "participant-e",
+   "browser": false,
+   "games": {
+    "star-corridor": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225450-star-corridor-8540b6"
+    },
+    "belt-jigsaw": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225419-belt-jigsaw-e9efd2"
+    },
+    "cup-shuffle": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225338-cup-shuffle-9fd489"
+    },
+    "butter-pan": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225254-butter-pan-295297"
+    },
+    "tide-turn": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225236-tide-turn-50be1a"
+    },
+    "balloon-guard": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225136-balloon-guard-632fd7"
+    },
+    "sheepdog": {
+     "performance": 0.03,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-225027-sheepdog-70bd80"
+    },
+    "circles": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224959-circles-d0a4d6"
+    },
+    "paddle-bounce": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224916-paddle-bounce-cd0272"
+    },
+    "summit-rush": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224818-summit-rush-e5215d"
+    },
+    "sinking-floor": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224705-sinking-floor-1acee2"
+    },
+    "bounce-catch": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224530-bounce-catch-607308"
+    },
+    "ledge-hop": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224415-ledge-hop-c7c39a"
+    },
+    "reef-keeper": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224320-reef-keeper-1ac128"
+    },
+    "prism-vault": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224225-prism-vault-a93eff"
+    },
+    "clear-two": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224108-tetris-c7ffda"
+    },
+    "juggle-desk": {
+     "performance": 0.03,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-224006-juggle-desk-05bcd9"
+    },
+    "beam-up": {
+     "performance": 0.1,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-223844-beam-up-5720a2"
+    },
+    "orchard-slash": {
+     "performance": 0.3,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-223721-orchard-slash-5265d3"
+    },
+    "marsh-shot": {
+     "performance": 1.0,
+     "recording": "https://quickgamebench.com/recordings/?id=20261216-223655-marsh-shot-c09aee"
+    }
+   },
+   "played": 20,
+   "performance": 0.593
+  }
+ ]
+}

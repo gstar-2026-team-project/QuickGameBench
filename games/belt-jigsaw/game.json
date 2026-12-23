@@ -1,0 +1,31 @@
+{
+  "title": "Belt Jigsaw",
+  "brief": "Rebuild the picture shown on the right.\nClick a piece on the belt, then its place.",
+  "description_not_for_agent_use": "Belt Jigsaw, a jigsaw on a conveyor: a seeded picture is cut into nine pieces that come round on a belt that runs, slows and stops at random, and the player selects each piece as it passes and, within 1.5 seconds, puts it in its place in a 3 by 3 frame, matching it against the half-size picture, within 60 seconds.",
+  "controls_not_for_agent_use": "A left click on a piece on the belt selects it for 1.5 seconds, and a left click on an empty place in the frame puts the selected piece there.",
+  "score_not_for_agent_use": "The pieces in the frame, 9 when every piece is placed: a piece put in a wrong place goes back to the belt and knocks the piece placed last out of the frame with it.",
+  "tags": {
+    "needs_keyboard": false,
+    "needs_mouse": true,
+    "plays_on_phone": true
+  },
+  "seed": 5,
+  "milestones": [
+    {
+      "id": "first_select",
+      "description": "A piece on the belt was selected."
+    },
+    {
+      "id": "first_correct",
+      "description": "A piece was put in its place."
+    },
+    {
+      "id": "five_correct",
+      "description": "Five pieces were put in their places."
+    },
+    {
+      "id": "all_nine",
+      "description": "All nine pieces were put in their places: the goal."
+    }
+  ]
+}
