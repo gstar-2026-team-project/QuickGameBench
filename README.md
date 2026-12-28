@@ -55,3 +55,8 @@ uv run pytest
 ```
 
 [`solvers/README.md`](solvers/README.md) says how to write and run a solver, and [`harbor/README.md`](harbor/README.md) how to run one on Harbor and put it on the leaderboard.
+
+## License
+
+Except where otherwise noted, QuickGameBench is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/).
+Third-party components remain subject to their respective licenses.
